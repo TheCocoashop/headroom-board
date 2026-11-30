@@ -1,69 +1,78 @@
 # Hausboard
 
-Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML-Datei.
+**English** · [Deutsch](README.de.md)
 
-## Warum es das gibt
+A calm, shared board for home and family, in a single HTML file.
 
-Hausboard ist aus dem Alltag eines Haushalts entstanden, in dem nicht alle gleich ticken. Vieles, was erledigt werden will, steckt in einem Kopf, taucht im falschen Moment auf oder geht verloren. Gängige Projektwerkzeuge setzen voraus, dass man sie regelmäßig pflegt, sich durch Ebenen klickt und nach einer Pause noch weiß, wo man war.
+> The user interface is currently in **German**.
 
-Gesucht war etwas Niederschwelliges:
+## Why I built this
 
-- **alles auf einer Seite**, ohne verschachtelte Projekte,
-- **schnell wieder drin**, auch nach Tagen oder Wochen ohne Blick darauf,
-- **Gedanken sofort loswerden**, ohne sie gleich einordnen zu müssen,
-- **gemeinsam sichtbar**, was ansteht, damit es nicht eine Person allein im Kopf tragen muss.
+I am neurodivergent myself. It's not only the big projects that stay undone for me, it's above all the tiny ones: things that sometimes take just **one minute**, still don't get done, and keep adding to my **mental load** the whole time.
 
-## Für wen es hilfreich sein könnte
+Typical project tools expect you to maintain them regularly, click through layers and still remember where you were after a break. I wanted something with a very low threshold: everything on one page, easy to get back into, and visible to everyone at home, so that one head doesn't have to carry it all.
 
-Vor allem für Menschen mit **ADHS** oder **AuDHS** (Autismus und ADHS) und für die Menschen, die mit ihnen zusammenleben. Einiges kann dabei helfen:
+## What helps me most
 
-| Im Alltag | Im Hausboard |
+**One-minute tasks belong on the board too.** Nothing is too small. What's on the board, I no longer have to keep in my head.
+
+**The Denkarium** (a "thought basin", think Pensieve). When there's too much in my head again, every little thing goes in, without sorting it. A few minutes later I'm fully regulated, just from writing it down. I can sort it out later.
+
+**Routines and habits** I don't use much yet. I still think they matter, as a way to observe and understand myself better.
+
+This is my experience. Yours may be different.
+
+## Who it might help
+
+Mainly people with **ADHD** or **AuDHD** (autism and ADHD), and the people who live with them.
+
+| In everyday life | In Hausboard |
 |---|---|
-| Ein Gedanke ist da und gleich wieder weg | **Denkarium:** sofort notieren, später sortieren |
-| Eine große Aufgabe lässt sich nicht anfangen | **Teilaufgaben** und eine Angabe zum **Aufwand** (z. B. unter 30 Minuten) |
-| Was nicht sichtbar ist, existiert nicht | **Übersicht** über alles Offene und in Arbeit |
-| Wiederkehrendes muss jedes Mal neu erinnert werden | **Routinen** und **Gewohnheiten** |
-| „Wer wollte das machen?“ | **Zuständigkeit** je Person oder gemeinsam |
+| A thought shows up and is gone again | **Denkarium:** capture now, sort later |
+| A big task is impossible to start | **Subtasks** and an **effort** rating (e.g. under 30 minutes) |
+| Out of sight, out of mind | **Overview** of everything open and in progress |
+| Recurring things have to be remembered again and again | **Routines** and **habits** |
+| "Who was going to do that?" | **Assignment** to one person or both |
 
-Das ist kein Therapie- oder Medizinprodukt und ersetzt keine Beratung. Es ist ein Werkzeug aus der Praxis, nicht wissenschaftlich geprüft. Was der einen Person hilft, kann eine andere stören.
+This is not a therapy or medical product and does not replace professional advice. It is a tool that grew out of practice and has not been scientifically tested. What helps one person may bother another.
 
-**Gut zu wissen:** Hausboard zeigt Fälligkeiten und „Überfällig“ an, zählt Gewohnheiten in Tagen am Stück und kennt eine Markierung „dringend“. Das motiviert manche und setzt andere unter Druck, besonders bei einem ausgeprägten Bedürfnis nach Autonomie (PDA-Profil). Fälligkeiten und Dringlichkeit sind freiwillig und können einfach leer bleiben.
+**Good to know:** Hausboard shows due dates and "overdue", counts habit streaks and has an "urgent" flag. That motivates some people and puts pressure on others, especially with a strong need for autonomy (PDA profile). Due dates and urgency are optional and can simply be left empty.
 
-## Was drin ist
+## What's inside
 
-Kanban-Übersicht, Kategorien, Fälligkeiten und Kalender, Routinen, Gewohnheiten, Wunschliste und das Denkarium mit Export nach Apple Erinnerungen. Die Vorlage hat neutrale Namen („Person 1“ und „Person 2“) und zwei Beispielaufgaben pro Kategorie, die du löschen kannst.
+Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the Denkarium with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete.
 
-## Loslegen
+## Getting started
 
-1. `hausboard.html` herunterladen und im Browser öffnen, oder als statische Datei ausliefern (nginx, Caddy, Web Station …).
-2. Beispielaufgaben löschen, eigene eintragen.
+1. Download `hausboard.html` and open it in your browser, or serve it as a static file (nginx, Caddy, Web Station …).
+2. Delete the example tasks and add your own.
 
-Ohne weitere Einrichtung bleiben die Daten im `localStorage` des jeweiligen Browsers.
+Without further setup, your data stays in that browser's `localStorage`.
 
-### Abgleich zwischen Geräten (optional)
+### Sync between devices (optional)
 
-Der Abgleich läuft über Firebase Firestore. Die Konfiguration wird im Browser eingetragen und steht nicht im Code.
+Sync uses Firebase Firestore. You enter the configuration in the browser; it is not part of the code.
 
-**Wichtig:** Sichere die Firestore-Regeln selbst ab, sonst kann jeder mit der Konfiguration deine Daten lesen und ändern. Familienaufgaben können sehr persönlich sein.
+**Important:** Secure your Firestore rules yourself, otherwise anyone with the configuration can read and change your data. Family tasks can be very personal.
 
-Verwendete Collections: `hausboard`, `hausboard_wishlist`, `hausboard_routinen`, `hausboard_gewohnheiten`, `hausboard_denkarium`.
+Collections used: `hausboard`, `hausboard_wishlist`, `hausboard_routinen`, `hausboard_gewohnheiten`, `hausboard_denkarium`.
 
-Schriften (Google Fonts) und Firebase werden von externen Servern geladen.
+Fonts (Google Fonts) and Firebase are loaded from external servers.
 
-### Denkarium und Kurzbefehle
+### Denkarium and Apple Shortcuts
 
-- `?denk` öffnet direkt das Erfassen, `?denk=Text` speichert sofort.
-- Export nach Erinnerungen über den Apple-Kurzbefehl **„Hausboard Erinnerungen“**: Kurzbefehleingabe (Text) → Text teilen (Neue Zeilen) → Wiederholen mit jedem Objekt → Erinnerung hinzufügen.
-- Tastatur: `D` oder `⌘K` / `Strg+K`.
+- `?denk` opens quick capture directly, `?denk=Text` saves immediately.
+- Export to Reminders uses an Apple Shortcut named **"Hausboard Erinnerungen"**: Shortcut Input (Text) → Split Text (New Lines) → Repeat with Each → Add New Reminder.
+- Keyboard: `D` or `⌘K` / `Ctrl+K`.
 
-## Mitmachen
+## Feedback
 
-Rückmeldungen sind willkommen, gerade von Menschen, die anders ticken: Was hilft, was stört, was fehlt? Am einfachsten als Issue. Bitte keine privaten Angaben oder Gesundheitsdaten hineinschreiben, Issues sind öffentlich.
+Feedback is welcome, especially from people whose brains work differently: what helps, what gets in the way, what's missing? Opening an issue is easiest. Please don't include private or health information, issues are public.
 
-## Lizenz
+## License
 
 Copyright (C) 2026 TheCocoashop
 
-[GNU Affero General Public License v3.0](LICENSE) oder neuer. Du darfst Hausboard nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt oder anderen über ein Netzwerk anbietet, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
+[GNU Affero General Public License v3.0](LICENSE) or later. You may use, modify and share Hausboard. If you distribute a modified version, or offer it to others over a network, you must make its source code available under the same license. No warranty.
 
 Version: v1.10.0
