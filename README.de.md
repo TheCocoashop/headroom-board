@@ -6,6 +6,14 @@ Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML
 
 > Die Oberfläche ist bisher auf Deutsch. Gibt es englischsprachige Nutzer, kann ich sie übersetzen. Ein Issue genügt.
 
+**[▶ Live-Demo ausprobieren](https://thecocoashop.github.io/houseboard-for-ADHD-brains/)** · ohne Konto, ohne Installation, deine Einträge bleiben in deinem Browser.
+
+<p>
+  <img src="screenshots/overview.png" width="260" alt="Denkarium und Übersicht">
+  <img src="screenshots/capture.png" width="260" alt="Gedanke schnell festhalten">
+  <img src="screenshots/categories.png" width="260" alt="Aufgaben nach Kategorien">
+</p>
+
 ## Warum ich das gebaut habe
 
 Ich bin selbst neurodivergent. Bei mir bleiben nicht nur die großen Vorhaben liegen, sondern vor allem die ganz kleinen: Dinge, die teilweise nur **eine Minute** dauern, trotzdem unerledigt bleiben und die ganze Zeit meinen **Mental Load** erhöhen.
