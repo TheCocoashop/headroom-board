@@ -73,6 +73,6 @@ Feedback is welcome, especially from people whose brains work differently: what 
 
 Copyright (C) 2026 TheCocoashop
 
-[GNU Affero General Public License v3.0](LICENSE) or later. You may use, modify and share Hausboard. If you distribute a modified version, or offer it to others over a network, you must make its source code available under the same license. No warranty.
+[GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Hausboard. If you distribute a modified version, you must make its source code available under the same license. No warranty.
 
 Version: v1.10.0

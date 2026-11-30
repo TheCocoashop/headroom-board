@@ -71,6 +71,6 @@ Rückmeldungen sind willkommen, gerade von Menschen, die anders ticken: Was hilf
 
 Copyright (C) 2026 TheCocoashop
 
-[GNU Affero General Public License v3.0](LICENSE) oder neuer. Du darfst Hausboard nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt oder anderen über ein Netzwerk anbietet, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
+[GNU General Public License v3.0](LICENSE) oder neuer. Du darfst Hausboard nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
 
 Version: v1.10.0
