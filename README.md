@@ -4,7 +4,7 @@
 
 A calm, shared board for home and family, in a single HTML file.
 
-> The user interface is currently in **German**.
+> The user interface is currently in **German**. If there are English-speaking users, I can translate it. Just open an issue and let me know.
 
 ## Why I built this
 

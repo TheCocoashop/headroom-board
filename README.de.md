@@ -4,6 +4,8 @@
 
 Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML-Datei.
 
+> Die Oberfläche ist bisher auf Deutsch. Gibt es englischsprachige Nutzer, kann ich sie übersetzen. Ein Issue genügt.
+
 ## Warum ich das gebaut habe
 
 Ich bin selbst neurodivergent. Bei mir bleiben nicht nur die großen Vorhaben liegen, sondern vor allem die ganz kleinen: Dinge, die teilweise nur **eine Minute** dauern, trotzdem unerledigt bleiben und die ganze Zeit meinen **Mental Load** erhöhen.
