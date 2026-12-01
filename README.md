@@ -8,7 +8,7 @@ A calm, shared board for home and family, in a single HTML file, with a braindum
 
 > The user interface is currently in **German**. If there are English-speaking users, I can translate it. Just open an issue and let me know.
 
-**[▶ Try the live demo](https://thecocoashop.github.io/houseboard-for-ADHD-brains/)** · no account, nothing to install, your entries stay in your own browser.
+**[▶ Try the live demo](https://thecocoashop.github.io/headroom-board/)** · no account, nothing to install, your entries stay in your own browser.
 
 <p>
   <img src="screenshots/overview.png" width="260" alt="Braindump and overview">
@@ -21,7 +21,7 @@ A calm, shared board for home and family, in a single HTML file, with a braindum
 You don't need GitHub and you don't need to download anything.
 
 **iPhone / iPad**
-1. Open https://thecocoashop.github.io/houseboard-for-ADHD-brains/ in **Safari** (not in the browser inside Instagram or other apps).
+1. Open https://thecocoashop.github.io/headroom-board/ in **Safari** (not in the browser inside Instagram or other apps).
 2. Tap **Share** (square with an arrow). On newer iPhones, first tap the menu button next to the address bar, then **Share**.
 3. Tap **View More** if needed, choose **Add to Home Screen**, then **Add**. Leave **Open as Web App** switched on.
 

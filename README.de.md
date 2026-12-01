@@ -8,7 +8,7 @@ Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML
 
 > Die Oberfläche ist bisher auf Deutsch. Gibt es englischsprachige Nutzer, kann ich sie übersetzen. Ein Issue genügt.
 
-**[▶ Live-Demo ausprobieren](https://thecocoashop.github.io/houseboard-for-ADHD-brains/)** · ohne Konto, ohne Installation, deine Einträge bleiben in deinem Browser.
+**[▶ Live-Demo ausprobieren](https://thecocoashop.github.io/headroom-board/)** · ohne Konto, ohne Installation, deine Einträge bleiben in deinem Browser.
 
 <p>
   <img src="screenshots/overview.png" width="260" alt="Denkarium und Übersicht">
@@ -21,7 +21,7 @@ Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML
 Du brauchst kein GitHub und musst nichts herunterladen.
 
 **iPhone / iPad**
-1. https://thecocoashop.github.io/houseboard-for-ADHD-brains/ in **Safari** öffnen (nicht im Browser innerhalb von Instagram oder anderen Apps).
+1. https://thecocoashop.github.io/headroom-board/ in **Safari** öffnen (nicht im Browser innerhalb von Instagram oder anderen Apps).
 2. Auf **Teilen** tippen (Quadrat mit Pfeil). Bei neueren iPhones zuerst auf das Menüsymbol neben der Adresszeile, dann auf **„Teilen“**.
 3. Eventuell **„Mehr anzeigen“** antippen, **„Zum Home-Bildschirm“** wählen, dann **„Hinzufügen“**. **„Als Web-App öffnen“** eingeschaltet lassen.
 
