@@ -1,6 +1,6 @@
 {
-  "name": "Hausboard",
-  "short_name": "Hausboard",
+  "name": "Headroom",
+  "short_name": "Headroom",
   "lang": "de",
   "start_url": "./hausboard.html",
   "scope": "./",

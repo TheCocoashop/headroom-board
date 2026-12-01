@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Hausboard – gemeinsames Haushalts- und Familienboard
+  Headroom – load less. Haushalts- und Familienboard
   Copyright (C) 2026 TheCocoashop
   SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -18,11 +18,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Hausboard</title>
+<title>Headroom</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Hausboard">
+<meta name="apple-mobile-web-app-title" content="Headroom">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
 
@@ -942,7 +942,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 <!-- HEADER -->
 <div class="header">
   <div class="header-left">
-    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer;">Haus<span>board</span></div>
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer;">Head<span>room</span></div>
     <div class="sync-dot local" id="syncDot" title="Lokal gespeichert"></div>
   </div>
   <div class="header-stats" id="headerStats"></div>
@@ -2620,7 +2620,7 @@ denkPurge();
 renderAll();
 handleDenkUrl();
 renderWishlist();
-document.getElementById('appFooter').textContent = `Hausboard ${VERSION}`;
+document.getElementById('appFooter').textContent = `Headroom ${VERSION}`;
 renderMe();
 if (fbConfig) initFirebase();
 </script>

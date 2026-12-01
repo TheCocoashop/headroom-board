@@ -1,4 +1,6 @@
-# Hausboard
+# Headroom
+
+*load less.*
 
 [English](README.md) · **Deutsch**
 
@@ -28,7 +30,7 @@ Du brauchst kein GitHub und musst nichts herunterladen.
 2. Oben rechts auf **⋮** tippen.
 3. **„Zum Startbildschirm hinzufügen“** (oder **„App installieren“**) wählen.
 
-Danach Hausboard über das neue Symbol öffnen und **erst dann** eigene Aufgaben eintragen: Auf dem iPhone hat das Symbol einen eigenen Speicher, getrennt von Safari. Die Beispielaufgaben kannst du löschen.
+Danach Headroom über das neue Symbol öffnen und **erst dann** eigene Aufgaben eintragen: Auf dem iPhone hat das Symbol einen eigenen Speicher, getrennt von Safari. Die Beispielaufgaben kannst du löschen.
 
 Deine Daten liegen nur auf diesem Gerät. Wer die Website-Daten löscht, verliert sie. Zum Öffnen brauchst du Internet.
 
@@ -52,7 +54,7 @@ Das ist meine Erfahrung. Bei dir kann es anders sein.
 
 Vor allem für Menschen mit **ADHS** oder **AuDHS** (Autismus und ADHS) und für die Menschen, die mit ihnen zusammenleben. Einiges kann dabei helfen:
 
-| Im Alltag | Im Hausboard |
+| Im Alltag | In Headroom |
 |---|---|
 | Ein Gedanke ist da und gleich wieder weg | **Denkarium:** sofort notieren, später sortieren |
 | Eine große Aufgabe lässt sich nicht anfangen | **Teilaufgaben** und eine Angabe zum **Aufwand** (z. B. unter 30 Minuten) |
@@ -62,11 +64,15 @@ Vor allem für Menschen mit **ADHS** oder **AuDHS** (Autismus und ADHS) und für
 
 Das ist kein Therapie- oder Medizinprodukt und ersetzt keine Beratung. Es ist ein Werkzeug aus der Praxis, nicht wissenschaftlich geprüft. Was der einen Person hilft, kann eine andere stören.
 
-**Gut zu wissen:** Hausboard zeigt Fälligkeiten und „Überfällig“ an, zählt Gewohnheiten in Tagen am Stück und kennt eine Markierung „dringend“. Das motiviert manche und setzt andere unter Druck, besonders bei einem ausgeprägten Bedürfnis nach Autonomie (PDA-Profil). Fälligkeiten und Dringlichkeit sind freiwillig und können einfach leer bleiben.
+**Gut zu wissen:** Headroom zeigt Fälligkeiten und „Überfällig“ an, zählt Gewohnheiten in Tagen am Stück und kennt eine Markierung „dringend“. Das motiviert manche und setzt andere unter Druck, besonders bei einem ausgeprägten Bedürfnis nach Autonomie (PDA-Profil). Fälligkeiten und Dringlichkeit sind freiwillig und können einfach leer bleiben.
 
 ## Was drin ist
 
 Kanban-Übersicht, Kategorien, Fälligkeiten und Kalender, Routinen, Gewohnheiten, Wunschliste und das Denkarium mit Export nach Apple Erinnerungen. Die Vorlage hat neutrale Namen („Person 1“ und „Person 2“) und zwei Beispielaufgaben pro Kategorie, die du löschen kannst.
+
+## Warum „Headroom“?
+
+Headroom ist die Durchfahrtshöhe auf dem Schild vor der Brücke: wie viel Platz zwischen Straße und Decke bleibt. Genau dafür ist das hier da. Weniger im Kopf, mehr Raum darüber.
 
 ## Selbst betreiben
 
@@ -99,6 +105,6 @@ Rückmeldungen sind willkommen, gerade von Menschen, die anders ticken: Was hilf
 
 Copyright (C) 2026 TheCocoashop
 
-[GNU General Public License v3.0](LICENSE) oder neuer. Du darfst Hausboard nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
+[GNU General Public License v3.0](LICENSE) oder neuer. Du darfst Headroom nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
 
 Version: v1.10.0

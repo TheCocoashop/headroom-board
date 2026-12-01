@@ -1,15 +1,17 @@
-# Hausboard
+# Headroom
+
+*load less.*
 
 **English** · [Deutsch](README.de.md)
 
-A calm, shared board for home and family, in a single HTML file.
+A calm, shared board for home and family, in a single HTML file, with a braindump box for when your head is full.
 
 > The user interface is currently in **German**. If there are English-speaking users, I can translate it. Just open an issue and let me know.
 
 **[▶ Try the live demo](https://thecocoashop.github.io/houseboard-for-ADHD-brains/)** · no account, nothing to install, your entries stay in your own browser.
 
 <p>
-  <img src="screenshots/overview.png" width="260" alt="Denkarium and overview">
+  <img src="screenshots/overview.png" width="260" alt="Braindump and overview">
   <img src="screenshots/capture.png" width="260" alt="Quick capture of a thought">
   <img src="screenshots/categories.png" width="260" alt="Tasks by category">
 </p>
@@ -28,7 +30,7 @@ You don't need GitHub and you don't need to download anything.
 2. Tap **⋮** in the top right.
 3. Choose **Add to Home screen** (or **Install app**).
 
-Then open Hausboard from the new icon and **only then** enter your own tasks: on iPhone the icon has its own storage, separate from Safari. Delete the example tasks whenever you like.
+Then open Headroom from the new icon and **only then** enter your own tasks: on iPhone the icon has its own storage, separate from Safari. Delete the example tasks whenever you like.
 
 Your data stays on this device only. If you clear website data, it is gone. You need an internet connection to open the app.
 
@@ -42,7 +44,7 @@ Typical project tools expect you to maintain them regularly, click through layer
 
 **One-minute tasks belong on the board too.** Nothing is too small. What's on the board, I no longer have to keep in my head.
 
-**The Denkarium** (a "thought basin", think Pensieve). When there's too much in my head again, every little thing goes in, without sorting it. A few minutes later I'm fully regulated, just from writing it down. I can sort it out later.
+**The braindump** (called *Denkarium* in the app, a "thought basin", think Pensieve). When there's too much in my head again, every little thing goes in, without sorting it. A few minutes later I'm fully regulated, just from writing it down. I can sort it out later.
 
 **Routines and habits** I don't use much yet. I still think they matter, as a way to observe and understand myself better.
 
@@ -52,9 +54,9 @@ This is my experience. Yours may be different.
 
 Mainly people with **ADHD** or **AuDHD** (autism and ADHD), and the people who live with them.
 
-| In everyday life | In Hausboard |
+| In everyday life | In Headroom |
 |---|---|
-| A thought shows up and is gone again | **Denkarium:** capture now, sort later |
+| A thought shows up and is gone again | **Braindump:** capture now, sort later |
 | A big task is impossible to start | **Subtasks** and an **effort** rating (e.g. under 30 minutes) |
 | Out of sight, out of mind | **Overview** of everything open and in progress |
 | Recurring things have to be remembered again and again | **Routines** and **habits** |
@@ -62,11 +64,15 @@ Mainly people with **ADHD** or **AuDHD** (autism and ADHD), and the people who l
 
 This is not a therapy or medical product and does not replace professional advice. It is a tool that grew out of practice and has not been scientifically tested. What helps one person may bother another.
 
-**Good to know:** Hausboard shows due dates and "overdue", counts habit streaks and has an "urgent" flag. That motivates some people and puts pressure on others, especially with a strong need for autonomy (PDA profile). Due dates and urgency are optional and can simply be left empty.
+**Good to know:** Headroom shows due dates and "overdue", counts habit streaks and has an "urgent" flag. That motivates some people and puts pressure on others, especially with a strong need for autonomy (PDA profile). Due dates and urgency are optional and can simply be left empty.
 
 ## What's inside
 
-Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the Denkarium with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete.
+Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the braindump (Denkarium) with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete.
+
+## Why "Headroom"?
+
+Headroom is the clearance height on a sign under a bridge: how much room is left between the road and the ceiling. That's what this is for. Less in your head, more room above it.
 
 ## Run it yourself
 
@@ -85,7 +91,7 @@ Collections used: `hausboard`, `hausboard_wishlist`, `hausboard_routinen`, `haus
 
 Fonts (Google Fonts) and Firebase are loaded from external servers.
 
-### Denkarium and Apple Shortcuts
+### Braindump and Apple Shortcuts
 
 - `?denk` opens quick capture directly, `?denk=Text` saves immediately.
 - Export to Reminders uses an Apple Shortcut named **"Hausboard Erinnerungen"**: Shortcut Input (Text) → Split Text (New Lines) → Repeat with Each → Add New Reminder.
@@ -99,6 +105,6 @@ Feedback is welcome, especially from people whose brains work differently: what 
 
 Copyright (C) 2026 TheCocoashop
 
-[GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Hausboard. If you distribute a modified version, you must make its source code available under the same license. No warranty.
+[GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Headroom. If you distribute a modified version, you must make its source code available under the same license. No warranty.
 
 Version: v1.10.0
