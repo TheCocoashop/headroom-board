@@ -20,8 +20,8 @@ You don't need GitHub and you don't need to download anything.
 
 **iPhone / iPad**
 1. Open https://thecocoashop.github.io/houseboard-for-ADHD-brains/ in **Safari** (not in the browser inside Instagram or other apps).
-2. Tap **Share** (square with an arrow), possibly behind the three dots first.
-3. Choose **Add to Home Screen**, then **Add**.
+2. Tap **Share** (square with an arrow). On newer iPhones, first tap the menu button next to the address bar, then **Share**.
+3. Tap **View More** if needed, choose **Add to Home Screen**, then **Add**. Leave **Open as Web App** switched on.
 
 **Android**
 1. Open the link in **Chrome**.
