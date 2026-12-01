@@ -14,6 +14,24 @@ A calm, shared board for home and family, in a single HTML file.
   <img src="screenshots/categories.png" width="260" alt="Tasks by category">
 </p>
 
+## Put it on your phone
+
+You don't need GitHub and you don't need to download anything.
+
+**iPhone / iPad**
+1. Open https://thecocoashop.github.io/houseboard-for-ADHD-brains/ in **Safari** (not in the browser inside Instagram or other apps).
+2. Tap **Share** (square with an arrow), possibly behind the three dots first.
+3. Choose **Add to Home Screen**, then **Add**.
+
+**Android**
+1. Open the link in **Chrome**.
+2. Tap **⋮** in the top right.
+3. Choose **Add to Home screen** (or **Install app**).
+
+Then open Hausboard from the new icon and **only then** enter your own tasks: on iPhone the icon has its own storage, separate from Safari. Delete the example tasks whenever you like.
+
+Your data stays on this device only. If you clear website data, it is gone. You need an internet connection to open the app.
+
 ## Why I built this
 
 I am neurodivergent myself. It's not only the big projects that stay undone for me, it's above all the tiny ones: things that sometimes take just **one minute**, still don't get done, and keep adding to my **mental load** the whole time.
@@ -50,9 +68,9 @@ This is not a therapy or medical product and does not replace professional advic
 
 Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the Denkarium with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete.
 
-## Getting started
+## Run it yourself
 
-1. Download `hausboard.html` and open it in your browser, or serve it as a static file (nginx, Caddy, Web Station …).
+1. On a computer, download `hausboard.html` and open it in your browser, or serve the repository folder as static files (nginx, Caddy, Web Station …).
 2. Delete the example tasks and add your own.
 
 Without further setup, your data stays in that browser's `localStorage`.

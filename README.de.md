@@ -14,6 +14,24 @@ Ein ruhiges, gemeinsames Board für Haushalt und Familie, in einer einzigen HTML
   <img src="screenshots/categories.png" width="260" alt="Aufgaben nach Kategorien">
 </p>
 
+## Aufs Handy bringen
+
+Du brauchst kein GitHub und musst nichts herunterladen.
+
+**iPhone / iPad**
+1. https://thecocoashop.github.io/houseboard-for-ADHD-brains/ in **Safari** öffnen (nicht im Browser innerhalb von Instagram oder anderen Apps).
+2. Auf **Teilen** tippen (Quadrat mit Pfeil), eventuell erst über die drei Punkte.
+3. **„Zum Home-Bildschirm“** wählen, dann **„Hinzufügen“**.
+
+**Android**
+1. Den Link in **Chrome** öffnen.
+2. Oben rechts auf **⋮** tippen.
+3. **„Zum Startbildschirm hinzufügen“** (oder **„App installieren“**) wählen.
+
+Danach Hausboard über das neue Symbol öffnen und **erst dann** eigene Aufgaben eintragen: Auf dem iPhone hat das Symbol einen eigenen Speicher, getrennt von Safari. Die Beispielaufgaben kannst du löschen.
+
+Deine Daten liegen nur auf diesem Gerät. Wer die Website-Daten löscht, verliert sie. Zum Öffnen brauchst du Internet.
+
 ## Warum ich das gebaut habe
 
 Ich bin selbst neurodivergent. Bei mir bleiben nicht nur die großen Vorhaben liegen, sondern vor allem die ganz kleinen: Dinge, die teilweise nur **eine Minute** dauern, trotzdem unerledigt bleiben und die ganze Zeit meinen **Mental Load** erhöhen.
@@ -50,9 +68,9 @@ Das ist kein Therapie- oder Medizinprodukt und ersetzt keine Beratung. Es ist ei
 
 Kanban-Übersicht, Kategorien, Fälligkeiten und Kalender, Routinen, Gewohnheiten, Wunschliste und das Denkarium mit Export nach Apple Erinnerungen. Die Vorlage hat neutrale Namen („Person 1“ und „Person 2“) und zwei Beispielaufgaben pro Kategorie, die du löschen kannst.
 
-## Loslegen
+## Selbst betreiben
 
-1. `hausboard.html` herunterladen und im Browser öffnen, oder als statische Datei ausliefern (nginx, Caddy, Web Station …).
+1. Am Computer `hausboard.html` herunterladen und im Browser öffnen, oder den Ordner des Repos als statische Dateien ausliefern (nginx, Caddy, Web Station …).
 2. Beispielaufgaben löschen, eigene eintragen.
 
 Ohne weitere Einrichtung bleiben die Daten im `localStorage` des jeweiligen Browsers.
