@@ -68,7 +68,18 @@ This is not a therapy or medical product and does not replace professional advic
 
 ## What's inside
 
-Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the braindump (Denkarium) with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete.
+Kanban overview, categories, due dates and calendar, routines, habits, wishlist, and the braindump (Denkarium) with export to Apple Reminders. The template uses neutral names ("Person 1" and "Person 2") and comes with two example tasks per category that you can delete. Names and categories can be changed in the app, see below.
+
+## Make it yours
+
+The example categories and "Person 1 / Person 2" are only a starting point. Not everyone has a garden or a bedroom to furnish, and that's fine.
+
+Tap **⚙ Anpassen** (at the bottom of the page, or in the friendly note at the top) to:
+- **Tick the categories that fit your life** and untick the rest. Unticked ones are hidden. Your own tasks in them are kept; untouched example tasks are removed.
+- **Rename categories or change their icon**, or **add your own** (for example "Pets" or "Studies").
+- **Enter your own names**, or choose **"Nur ich"** (just me). Then everything about assignment, filters and "who owns this device" disappears.
+
+Nothing is forced. You can ignore the note, close it with ✕, or leave everything as it is. With sync switched on, names and categories are shared between your devices.
 
 ## Why "Headroom"?
 
@@ -107,4 +118,4 @@ Copyright (C) 2026 TheCocoashop
 
 [GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Headroom. If you distribute a modified version, you must make its source code available under the same license. No warranty.
 
-Version: v1.10.0
+Version: v1.11.0

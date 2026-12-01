@@ -70,6 +70,17 @@ Das ist kein Therapie- oder Medizinprodukt und ersetzt keine Beratung. Es ist ei
 
 Kanban-Übersicht, Kategorien, Fälligkeiten und Kalender, Routinen, Gewohnheiten, Wunschliste und das Denkarium mit Export nach Apple Erinnerungen. Die Vorlage hat neutrale Namen („Person 1“ und „Person 2“) und zwei Beispielaufgaben pro Kategorie, die du löschen kannst.
 
+## An dich anpassen
+
+Die Beispiel-Kategorien und „Person 1 / Person 2“ sind nur ein Anfang. Nicht jeder hat einen Garten oder muss ein Schlafzimmer einrichten, und das ist völlig in Ordnung.
+
+Über **⚙ Anpassen** (ganz unten auf der Seite oder im freundlichen Hinweis oben) kannst du:
+- **Kategorien anhaken, die zu deinem Alltag passen**, den Rest abwählen. Abgewählte werden ausgeblendet. Eigene Aufgaben darin bleiben erhalten, unveränderte Beispielaufgaben werden entfernt.
+- **Kategorien umbenennen oder mit anderem Symbol versehen**, oder **eigene anlegen** (zum Beispiel „Haustier“ oder „Studium“).
+- **Eigene Namen eintragen** oder **„Nur ich“** wählen. Dann verschwinden Zuständigkeit, Filter und „Dieses Gerät gehört“.
+
+Nichts davon ist Pflicht. Du kannst den Hinweis ignorieren, mit ✕ schließen oder alles lassen, wie es ist. Mit eingerichtetem Sync werden Namen und Kategorien zwischen deinen Geräten geteilt.
+
 ## Warum „Headroom“?
 
 Headroom ist die Durchfahrtshöhe auf dem Schild vor der Brücke: wie viel Platz zwischen Straße und Decke bleibt. Genau dafür ist das hier da. Weniger im Kopf, mehr Raum darüber.
@@ -107,4 +118,4 @@ Copyright (C) 2026 TheCocoashop
 
 [GNU General Public License v3.0](LICENSE) oder neuer. Du darfst Headroom nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
 
-Version: v1.10.0
+Version: v1.11.0

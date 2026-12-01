@@ -931,6 +931,23 @@ body {
   border-top: 0.5px solid var(--border);
   margin-top: 8px;
 }
+
+/* ── ANPASSEN ── */
+body.single .two-only { display: none !important; }
+.hint-banner { margin: 8px 12px; background: rgba(201,133,90,0.08); border: 0.5px solid var(--border2); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--text2); display: flex; align-items: center; justify-content: space-between; gap: 10px; line-height: 1.5; }
+.hint-banner.hidden { display: none; }
+.hint-banner .hb-actions { display: flex; gap: 12px; flex-shrink: 0; align-items: center; }
+.hint-banner .hb-link { color: var(--accent); cursor: pointer; text-decoration: underline; white-space: nowrap; }
+.hint-banner .hb-later { color: var(--text3); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; }
+.settings-row { display: flex; justify-content: center; padding: 0 0 12px; }
+.settings-row button { font: inherit; font-size: 11px; padding: 4px 12px; border-radius: 99px; background: transparent; color: var(--text3); border: 0.5px solid var(--border2); cursor: pointer; }
+.set-help { font-size: 12px; color: var(--text3); line-height: 1.6; margin: -8px 0 14px; }
+.set-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.modal .set-row input { margin-bottom: 0; }
+.modal .set-row input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+.modal .set-row input.set-emoji { width: 48px; flex: none; text-align: center; padding: 10px 4px; }
+.modal .set-row input.set-name { flex: 1; min-width: 0; }
+.set-add { background: transparent; border: 0.5px dashed var(--border2); border-radius: 8px; color: var(--text2); font-size: 13px; padding: 9px; width: 100%; cursor: pointer; font-family: var(--font); margin: 4px 0 16px; }
 /* ── Sichere Bereiche (Notch, Home-Balken) ── */
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .header { padding-top: calc(12px + env(safe-area-inset-top)); }
@@ -957,16 +974,22 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   <span class="fb-link" onclick="openFirebaseConfig()">Sync einrichten →</span>
 </div>
 
+<!-- HINWEIS ANPASSEN -->
+<div class="hint-banner hidden" id="hintBanner">
+  <span>👋 Kategorien und Namen sind Beispiele. Du kannst sie auf dich zuschneiden, oder alles so lassen.</span>
+  <span class="hb-actions"><span class="hb-link" onclick="openSettings()">Anpassen</span><span class="hb-later" onclick="dismissHint()" title="Nicht jetzt">✕</span></span>
+</div>
+
 <!-- SEARCH -->
 <div class="search-bar">
   <input type="text" id="searchInput" placeholder="Aufgabe suchen…" oninput="renderAll()">
 </div>
 
 <!-- PERSON FILTER -->
-<div class="person-filter">
+<div class="person-filter two-only">
   <button class="pf-btn active-all" data-p="all"      onclick="setPersonFilter('all')">Alle</button>
-  <button class="pf-btn"            data-p="person1"  onclick="setPersonFilter('person1')">👤 Person 1</button>
-  <button class="pf-btn"            data-p="person2"    onclick="setPersonFilter('person2')">👤 Person 2</button>
+  <button class="pf-btn"            data-p="person1"  data-pn="person1" data-pre="👤 " onclick="setPersonFilter('person1')">👤 Person 1</button>
+  <button class="pf-btn"            data-p="person2"  data-pn="person2" data-pre="👤 " onclick="setPersonFilter('person2')">👤 Person 2</button>
 </div>
 
 <!-- DENKARIUM -->
@@ -1019,7 +1042,8 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 
 <!-- FOOTER -->
 <div class="app-footer" id="appFooter"></div>
-<div class="me-row">Dieses Gerät gehört: <button data-me="person1" onclick="setMe('person1')">Person 1</button><button data-me="person2" onclick="setMe('person2')">Person 2</button></div>
+<div class="settings-row"><button onclick="openSettings()">⚙ Anpassen</button></div>
+<div class="me-row two-only">Dieses Gerät gehört: <button data-me="person1" data-pn="person1" onclick="setMe('person1')">Person 1</button><button data-me="person2" data-pn="person2" onclick="setMe('person2')">Person 2</button></div>
 
 <!-- FAB -->
 <button class="fab" onclick="openAdd()">+</button>
@@ -1059,11 +1083,11 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     </select>
     <label>Fällig am <span style="font-size:9px;color:var(--text3);text-transform:none;letter-spacing:0;">— optional</span></label>
     <div class="due-row"><input type="date" id="addDue"><span class="due-clear" onclick="document.getElementById('addDue').value=isoLocal(new Date())">Heute</span><span class="due-clear" onclick="document.getElementById('addDue').value=''">Löschen</span></div>
-    <label>Zuständig</label>
-    <div class="person-row" id="personRow">
+    <label class="two-only">Zuständig</label>
+    <div class="person-row two-only" id="personRow">
       <div class="person-opt sel-both" data-p="both"    onclick="selPerson('both')">Beide</div>
-      <div class="person-opt"          data-p="person1" onclick="selPerson('person1')">Person 1</div>
-      <div class="person-opt"          data-p="person2"   onclick="selPerson('person2')">Person 2</div>
+      <div class="person-opt"          data-p="person1" data-pn="person1" onclick="selPerson('person1')">Person 1</div>
+      <div class="person-opt"          data-p="person2" data-pn="person2" onclick="selPerson('person2')">Person 2</div>
     </div>
     <label>Dringlichkeit</label>
     <button class="urgent-toggle-btn" id="urgentToggle" onclick="toggleUrgentModal()">🔥 Als dringend markieren</button>
@@ -1099,11 +1123,11 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <input type="text" id="habitEmoji" maxlength="4" placeholder="💧">
     <label>Ziel pro Tag <span style="font-size:9px;color:var(--text3);text-transform:none;letter-spacing:0;">— wie oft, um den Tag zu erfüllen</span></label>
     <input type="number" id="habitTarget" min="1" max="20" value="1">
-    <label>Zuständig</label>
-    <div class="person-row" id="habitPersonRow">
+    <label class="two-only">Zuständig</label>
+    <div class="person-row two-only" id="habitPersonRow">
       <div class="person-opt sel-both" data-p="both"    onclick="selHabitPerson('both')">Beide</div>
-      <div class="person-opt"          data-p="person1" onclick="selHabitPerson('person1')">Person 1</div>
-      <div class="person-opt"          data-p="person2"   onclick="selHabitPerson('person2')">Person 2</div>
+      <div class="person-opt"          data-p="person1" data-pn="person1" onclick="selHabitPerson('person1')">Person 1</div>
+      <div class="person-opt"          data-p="person2" data-pn="person2" onclick="selHabitPerson('person2')">Person 2</div>
     </div>
     <div class="modal-btns" id="habitModalBtns"></div>
   </div>
@@ -1120,11 +1144,11 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
       <option value="weekly" selected>Wöchentlich</option>
       <option value="monthly">Monatlich</option>
     </select>
-    <label>Zuständig</label>
-    <div class="person-row" id="routinePersonRow">
+    <label class="two-only">Zuständig</label>
+    <div class="person-row two-only" id="routinePersonRow">
       <div class="person-opt sel-both" data-p="both"    onclick="selRoutinePerson('both')">Beide</div>
-      <div class="person-opt"          data-p="person1" onclick="selRoutinePerson('person1')">Person 1</div>
-      <div class="person-opt"          data-p="person2"   onclick="selRoutinePerson('person2')">Person 2</div>
+      <div class="person-opt"          data-p="person1" data-pn="person1" onclick="selRoutinePerson('person1')">Person 1</div>
+      <div class="person-opt"          data-p="person2" data-pn="person2" onclick="selRoutinePerson('person2')">Person 2</div>
     </div>
     <label>Schritte <span style="font-size:9px;color:var(--text3);text-transform:none;letter-spacing:0;">— tippe auf «–» um Person zuzuweisen</span></label>
     <div class="subtasks-section">
@@ -1142,6 +1166,32 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <!-- FIREBASE CONFIG MODAL -->
+<div class="modal-overlay" id="setModal">
+  <div class="modal">
+    <h3>Anpassen</h3>
+    <p class="set-help">Alles hier ist freiwillig und jederzeit änderbar. Deine Aufgaben bleiben erhalten.</p>
+    <label>Wer nutzt das Board?</label>
+    <div class="person-row">
+      <div class="person-opt" id="setOptTwo" onclick="setModeSel(true)">Mehrere Personen</div>
+      <div class="person-opt" id="setOptOne" onclick="setModeSel(false)">Nur ich</div>
+    </div>
+    <div id="setNames">
+      <label>Name der 1. Person</label>
+      <input id="setP1" maxlength="14" placeholder="Person 1">
+      <label>Name der 2. Person</label>
+      <input id="setP2" maxlength="14" placeholder="Person 2">
+    </div>
+    <label>Kategorien</label>
+    <p class="set-help">Hake an, was zu deinem Alltag passt. Namen und Symbole kannst du ändern. Abgewählte Kategorien werden ausgeblendet; eigene Aufgaben darin bleiben erhalten, unveränderte Beispielaufgaben werden entfernt.</p>
+    <div id="setCats"></div>
+    <button class="set-add" onclick="addCatRow()">+ Eigene Kategorie</button>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal('setModal')">Abbrechen</button>
+      <button class="modal-save" onclick="saveSettings()">Speichern</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay firebase-config-modal" id="fbModal">
   <div class="modal">
     <h3>Firebase Sync einrichten</h3>
@@ -1162,10 +1212,10 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.10.0';
+const VERSION = 'v1.11.0';
 
 // ── DATA ──
-const CATEGORIES = [
+const CAT_LIBRARY = [
   { id:'chaos', name:'Sofort-Chaos', emoji:'🧹' },
   { id:'garten', name:'Garten', emoji:'🌿' },
   { id:'schlaf', name:'Schlafzimmer & Einrichtung', emoji:'🛏' },
@@ -1220,6 +1270,107 @@ let editRoutineId = null;
 let editRoutineSubtasks = [];
 let editRoutinePerson = 'both';
 
+
+// ── EINSTELLUNGEN (Namen, Kategorien) ──
+let settings = null;
+function defaultSettings() {
+  return { two: true, p1: 'Person 1', p2: 'Person 2', cats: CAT_LIBRARY.map(c => ({...c, on: true})), configured: false, hintDone: false };
+}
+function normSettings(s) {
+  const d = defaultSettings();
+  s = {...d, ...(s || {})};
+  if (!Array.isArray(s.cats) || !s.cats.length) s.cats = d.cats;
+  return s;
+}
+settings = defaultSettings();
+function cleanTxt(t) { return String(t || '').replace(/[<>"]/g, '').trim(); }
+function pName(p) { return p === 'person1' ? settings.p1 : p === 'person2' ? settings.p2 : ''; }
+function pShort(p) {
+  const n = pName(p) || '';
+  if (p === 'person2' && settings.p1 && n && n[0].toLowerCase() === settings.p1[0].toLowerCase()) return n.slice(0, 2);
+  return n ? n[0].toUpperCase() : '';
+}
+function allCats() {
+  const list = settings.cats.slice();
+  const known = new Set(list.map(c => c.id));
+  items.forEach(i => { if (!known.has(i.cat)) { known.add(i.cat); list.push({id: i.cat, name: 'Ohne Kategorie', emoji: '📌', on: false}); } });
+  return list;
+}
+function selectableCats(selected) { return allCats().filter(c => c.on !== false || c.id === selected); }
+function applySettings() {
+  document.body.classList.toggle('single', !settings.two);
+  if (!settings.two && personFilter !== 'all') { personFilter = 'all'; }
+  document.querySelectorAll('[data-pn]').forEach(el => { el.textContent = (el.dataset.pre || '') + pName(el.dataset.pn); });
+  document.querySelectorAll('.pf-btn').forEach(btn => {
+    btn.className = 'pf-btn' + (btn.dataset.p === personFilter ? ' active-' + personFilter : '');
+  });
+  const hb = document.getElementById('hintBanner');
+  if (hb) hb.classList.toggle('hidden', !!(settings.hintDone || settings.configured));
+  renderMe();
+}
+function persistSettings() {
+  saveLocal();
+  if (window._fbDb && window._fbSetDoc) {
+    window._fbSetDoc(window._fbDoc(window._fbDb, 'hausboard_einstellungen', 'main'), settings).catch(() => {});
+  }
+}
+function dismissHint() { settings.hintDone = true; persistSettings(); applySettings(); }
+let setDraft = null;
+function openSettings() {
+  setDraft = { two: settings.two, cats: settings.cats.map(c => ({...c})) };
+  document.getElementById('setP1').value = settings.p1 === 'Person 1' ? '' : settings.p1;
+  document.getElementById('setP2').value = settings.p2 === 'Person 2' ? '' : settings.p2;
+  setModeSel(settings.two);
+  renderSetCats();
+  document.getElementById('setModal').classList.add('open');
+}
+function setModeSel(two) {
+  setDraft.two = two;
+  document.getElementById('setOptTwo').className = 'person-opt' + (two ? ' sel-both' : '');
+  document.getElementById('setOptOne').className = 'person-opt' + (!two ? ' sel-both' : '');
+  document.getElementById('setNames').style.display = two ? '' : 'none';
+}
+function renderSetCats() {
+  document.getElementById('setCats').innerHTML = setDraft.cats.map(c => `
+    <div class="set-row" data-id="${c.id}">
+      <input type="checkbox" ${c.on !== false ? 'checked' : ''} title="Anzeigen">
+      <input class="set-emoji" maxlength="4" value="${c.emoji}">
+      <input class="set-name" maxlength="40" value="${c.name}">
+    </div>`).join('');
+}
+function readSetRows() {
+  return [...document.querySelectorAll('#setCats .set-row')].map(r => ({
+    id: r.dataset.id,
+    on: r.querySelector('input[type=checkbox]').checked,
+    emoji: cleanTxt(r.querySelector('.set-emoji').value) || '📌',
+    name: cleanTxt(r.querySelector('.set-name').value) || 'Ohne Namen'
+  }));
+}
+function addCatRow() {
+  setDraft.cats = readSetRows();
+  setDraft.cats.push({id: 'c_' + genId(), name: '', emoji: '📌', on: true});
+  renderSetCats();
+  const rows = document.querySelectorAll('#setCats .set-name');
+  rows[rows.length - 1].focus();
+}
+function saveSettings() {
+  const cats = readSetRows().filter(c => c.name !== 'Ohne Namen' || items.some(i => i.cat === c.id));
+  const turnedOff = cats.filter(c => !c.on && settings.cats.find(o => o.id === c.id && o.on !== false)).map(c => c.id);
+  const gone = items.filter(i => turnedOff.includes(i.cat) && i.ex && !i.modified && i.status === 'open');
+  items = items.filter(i => !gone.includes(i));
+  gone.forEach(i => fbDelete(i.id));
+  settings.two = setDraft.two;
+  settings.p1 = cleanTxt(document.getElementById('setP1').value).slice(0, 14) || 'Person 1';
+  settings.p2 = cleanTxt(document.getElementById('setP2').value).slice(0, 14) || 'Person 2';
+  settings.cats = cats;
+  settings.configured = true;
+  persistSettings();
+  closeModal('setModal');
+  applySettings();
+  renderAll();
+  showToast && showToast('Gespeichert');
+}
+
 // ── GERÄT / ZEITSTEMPEL ──
 let ME = '';
 try { ME = localStorage.getItem('hausboard_me') || ''; } catch(e){}
@@ -1233,7 +1384,7 @@ function renderMe() {
     b.className = b.dataset.me === ME ? 'active-' + ME : '';
   });
 }
-function whoLabel(p) { return p === 'person1' ? 'Person 1' : p === 'person2' ? 'Person 2' : ''; }
+function whoLabel(p) { return pName(p); }
 function touch(item) {
   item.modified = Date.now();
   if (ME) item.modBy = ME;
@@ -1273,15 +1424,16 @@ function loadLocal() {
       denk = d.denk || [];
       collapsed = d.collapsed || {};
       fbConfig = d.fbConfig || null;
+      settings = normSettings(d.settings);
     } else {
-      items = DEFAULT_ITEMS.map(i => ({...i, id: genId(), status: 'open', person: 'both', subtasks: [], urgent: false, created: Date.now()}));
+      items = DEFAULT_ITEMS.map(i => ({...i, id: genId(), status: 'open', person: 'both', subtasks: [], urgent: false, ex: true, created: Date.now()}));
       saveLocal();
     }
-  } catch(e) { items = DEFAULT_ITEMS.map(i => ({...i, id: genId(), status: 'open', person: 'both', subtasks: [], urgent: false, created: Date.now()})); }
+  } catch(e) { items = DEFAULT_ITEMS.map(i => ({...i, id: genId(), status: 'open', person: 'both', subtasks: [], urgent: false, ex: true, created: Date.now()})); }
 }
 
 function saveLocal() {
-  try { localStorage.setItem('hausboard_v2', JSON.stringify({items, wishlist, routinen, habits, denk, collapsed, fbConfig})); } catch(e){}
+  try { localStorage.setItem('hausboard_v2', JSON.stringify({items, wishlist, routinen, habits, denk, collapsed, fbConfig, settings})); } catch(e){}
 }
 
 // ── FIREBASE ──
@@ -1289,7 +1441,7 @@ async function initFirebase() {
   if (!fbConfig) return;
   try {
     const {initializeApp} = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const {getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, getDocs} = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const {getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, getDocs, getDoc} = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
     const app = initializeApp(fbConfig);
     fbDb = getFirestore(app);
     const colRef = collection(fbDb, 'hausboard');
@@ -1309,6 +1461,15 @@ async function initFirebase() {
       document.getElementById('syncDot').classList.remove('local');
       document.getElementById('syncDot').title = 'Firebase sync aktiv';
       document.getElementById('fbBanner').classList.add('hidden');
+    });
+    // Einstellungen (Namen, Kategorien) sync
+    const stRef = doc(fbDb, 'hausboard_einstellungen', 'main');
+    const stSnap = await getDoc(stRef);
+    if (!stSnap.exists() && settings.configured) await setDoc(stRef, settings);
+    onSnapshot(stRef, snap => {
+      if (!snap.exists()) return;
+      settings = normSettings(snap.data());
+      saveLocal(); applySettings(); renderAll();
     });
     // Wishlist sync
     const wlRef = collection(fbDb, 'hausboard_wishlist');
@@ -1407,14 +1568,15 @@ function filterItems() {
   const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
   let res = items;
   if (personFilter !== 'all') res = res.filter(i => i.person === personFilter || i.person === 'both');
-  if (q) res = res.filter(i => i.t.toLowerCase().includes(q) || (CATEGORIES.find(c=>c.id===i.cat)?.name||'').toLowerCase().includes(q));
+  if (q) res = res.filter(i => i.t.toLowerCase().includes(q) || (allCats().find(c=>c.id===i.cat)?.name||'').toLowerCase().includes(q));
   return res;
 }
 
 // ── RENDER ──
 function personBadgeHtml(person) {
   if (!person || person === 'both') return '';
-  const label = person === 'person1' ? 'Person 1' : 'Person 2';
+  if (!settings.two) return '';
+  const label = pName(person);
   return `<span class="person-badge pb-${person}">${label}</span>`;
 }
 
@@ -1623,7 +1785,7 @@ function renderKanban() {
 function renderCats() {
   const fi = filterItems();
   const grid = document.getElementById('catsGrid');
-  grid.innerHTML = CATEGORIES.map(cat => {
+  grid.innerHTML = allCats().map(cat => {
     const catItems = fi.filter(i => i.cat === cat.id && i.status !== 'done');
     if (!catItems.length) return '';
     const done = catItems.filter(i=>i.status==='done').length;
@@ -1853,8 +2015,8 @@ function renderRoutinen() {
             <div class="routine-sub-row">
               <div class="routine-sub-check${s.done?' done':''}" onclick="toggleRoutineSub(event,'${r.id}',${idx})"></div>
               <span class="routine-sub-text${s.done?' done':''}">${s.t}</span>
-              ${s.person === 'person1' ? `<span class="routine-sub-person rsp-person1">M</span>` :
-                s.person === 'person2'   ? `<span class="routine-sub-person rsp-person2">Ma</span>` : ''}
+              ${!settings.two ? '' : s.person === 'person1' ? `<span class="routine-sub-person rsp-person1">${pShort('person1')}</span>` :
+                s.person === 'person2'   ? `<span class="routine-sub-person rsp-person2">${pShort('person2')}</span>` : ''}
             </div>
           `).join('') : `<div style="font-size:11px;color:var(--text3);padding:4px 0;">Keine Schritte — zum Bearbeiten tippen</div>`}
         </div>
@@ -1901,7 +2063,7 @@ function renderArchiv() {
     grid.innerHTML = '<div style="font-size:12px;color:var(--text3);padding:0 0 12px 4px;">Noch nichts erledigt.</div>';
     return;
   }
-  grid.innerHTML = CATEGORIES.map(cat => {
+  grid.innerHTML = allCats().map(cat => {
     const catItems = doneItems.filter(i => i.cat === cat.id);
     if (!catItems.length) return '';
     return `
@@ -1968,12 +2130,12 @@ function renderSubtasksList() {
   if (!editSubtasks.length) { list.innerHTML = ''; return; }
   list.innerHTML = editSubtasks.map((s, idx) => {
     const pClass = s.person ? 'sp-'+s.person : '';
-    const pLabel = s.person === 'person1' ? 'M' : s.person === 'person2' ? 'Ma' : '–';
+    const pLabel = s.person === 'person1' ? pShort('person1') : s.person === 'person2' ? pShort('person2') : '–';
     return `
       <div class="subtask-row">
         <div class="subtask-check ${s.done ? 'done' : ''}" onclick="toggleEditSubtask(${idx})"></div>
         <span class="subtask-text ${s.done ? 'done' : ''}">${s.t}</span>
-        <button class="subtask-person-btn ${pClass}" onclick="cycleSubtaskPerson(${idx})" title="Zuständigkeit ändern">${pLabel}</button>
+        <button class="subtask-person-btn two-only ${pClass}" onclick="cycleSubtaskPerson(${idx})" title="Zuständigkeit ändern">${pLabel}</button>
         <span class="subtask-del" onclick="deleteEditSubtask(${idx})">×</span>
       </div>
     `;
@@ -2053,7 +2215,7 @@ function openEdit(id) {
 
 function populateCatSelect(selected) {
   const sel = document.getElementById('addCat');
-  sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}" ${c.id===selected?'selected':''}>${c.emoji} ${c.name}</option>`).join('');
+  sel.innerHTML = selectableCats(selected).map(c => `<option value="${c.id}" ${c.id===selected?'selected':''}>${c.emoji} ${c.name}</option>`).join('');
 }
 
 function selStatus(s) {
@@ -2214,12 +2376,12 @@ function renderRoutineSubtasksList() {
   if (!editRoutineSubtasks.length) { list.innerHTML = ''; return; }
   list.innerHTML = editRoutineSubtasks.map((s, idx) => {
     const pClass = s.person ? 'sp-'+s.person : '';
-    const pLabel = s.person === 'person1' ? 'M' : s.person === 'person2' ? 'Ma' : '–';
+    const pLabel = s.person === 'person1' ? pShort('person1') : s.person === 'person2' ? pShort('person2') : '–';
     return `
       <div class="subtask-row">
         <div class="subtask-check"></div>
         <span class="subtask-text">${s.t}</span>
-        <button class="subtask-person-btn ${pClass}" onclick="cycleRoutineSubPerson(${idx})" title="Zuständigkeit">${pLabel}</button>
+        <button class="subtask-person-btn two-only ${pClass}" onclick="cycleRoutineSubPerson(${idx})" title="Zuständigkeit">${pLabel}</button>
         <span class="subtask-del" onclick="deleteRoutineSubtask(${idx})">×</span>
       </div>
     `;
@@ -2297,7 +2459,7 @@ function renderWishlist() {
       <div class="wl-check ${w.done?'done':''}" onclick="toggleWishlistItem('${w.id}')"></div>
       <div class="wl-body">
         <div class="wl-text ${w.done?'done':''}">${w.text}</div>
-        <div class="wl-meta">${w.person==='person1'?'👤 Person 1':w.person==='person2'?'👤 Person 2':'👥 Beide'} · ${formatDate(w.created)}</div>
+        <div class="wl-meta">${w.person==='person1'||w.person==='person2'?'👤 '+pName(w.person):'👥 Beide'} · ${formatDate(w.created)}</div>
       </div>
       <span class="wl-del" onclick="deleteWishlistItem('${w.id}')">×</span>
     </div>
@@ -2502,7 +2664,7 @@ function toggleDenkOpen() {
 function setDenkView(v) { denkView = denkView === v ? 'inbox' : v; renderDenk(); }
 
 function denkItemHtml(x) {
-  const by = x.by && x.by !== 'both' ? ` · ${x.by === 'person1' ? 'Person 1' : 'Person 2'}` : '';
+  const by = x.by && x.by !== 'both' ? ` · ${pName(x.by)}` : '';
   let acts;
   if (x.status === 'inbox') {
     acts = `<button class="denk-act ok" title="Erledigt" onclick="denkDone('${x.id}')">✓</button>
@@ -2621,6 +2783,7 @@ renderAll();
 handleDenkUrl();
 renderWishlist();
 document.getElementById('appFooter').textContent = `Headroom ${VERSION}`;
+applySettings();
 renderMe();
 if (fbConfig) initFirebase();
 </script>
