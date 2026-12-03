@@ -119,4 +119,4 @@ Copyright (C) 2026 TheCocoashop
 
 [GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Headroom. If you distribute a modified version, you must make its source code available under the same license. No warranty.
 
-Version: v1.12.1
+Version: v1.12.2

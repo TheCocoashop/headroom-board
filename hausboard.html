@@ -1218,7 +1218,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.12.1';
+const VERSION = 'v1.12.2';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -2794,13 +2794,18 @@ document.addEventListener('keydown', e => {
   else if (!typing && !modalOpen && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'd') { e.preventDefault(); openDenkCapture(); }
 });
 
-// Start-Parameter: ?denk öffnet das Popup, ?denk=Text legt direkt einen Gedanken an (z. B. aus Siri/Kurzbefehl)
+// Start-Parameter: ?denk öffnet das Popup, ?denk=Text legt Gedanken an (eine Zeile = ein Gedanke, z. B. aus Siri/Kurzbefehl)
 function handleDenkUrl() {
   const params = new URLSearchParams(location.search);
   if (!params.has('denk') && location.hash !== '#denk') return;
   const text = (params.get('denk') || '').trim();
   history.replaceState(null, '', location.pathname);
-  if (text) { denkAdd(text); renderDenk(); showToast('🧠 Gedanke gespeichert'); }
+  // mehrere Gedanken auf einmal: eine Zeile = ein Gedanke (z. B. Diktier-Schleife im Kurzbefehl)
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length) {
+    lines.forEach(l => denkAdd(l)); renderDenk();
+    showToast(lines.length === 1 ? '🧠 Gedanke gespeichert' : `🧠 ${lines.length} Gedanken gespeichert`);
+  }
   else openDenkCapture();
 }
 
