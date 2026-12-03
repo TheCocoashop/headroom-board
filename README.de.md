@@ -119,4 +119,4 @@ Copyright (C) 2026 TheCocoashop
 
 [GNU General Public License v3.0](LICENSE) oder neuer. Du darfst Headroom nutzen, ändern und weitergeben. Wer eine geänderte Version weitergibt, muss den Quellcode unter derselben Lizenz zugänglich machen. Ohne jede Gewährleistung.
 
-Version: v1.12.0
+Version: v1.12.1

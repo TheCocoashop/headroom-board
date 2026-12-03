@@ -1218,7 +1218,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.12.0';
+const VERSION = 'v1.12.1';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1521,6 +1521,10 @@ async function initFirebase() {
     });
     // Denkarium sync
     const dkRef = collection(fbDb, 'hausboard_denkarium');
+    if (fbDenkQueue.length) {
+      const q = fbDenkQueue; fbDenkQueue = [];
+      await Promise.all(q.map(x => setDoc(doc(fbDb, 'hausboard_denkarium', x.id), x)));
+    }
     const dkExisting = await getDocs(dkRef);
     if (dkExisting.empty && denk.length > 0) {
       await Promise.all(denk.map(x => setDoc(doc(fbDb, 'hausboard_denkarium', x.id), x)));
@@ -1534,8 +1538,9 @@ async function initFirebase() {
     });
   } catch(e) { console.warn('Firebase init failed', e); }
 }
+let fbDenkQueue = []; // Gedanken, die vor dem Firebase-Start entstehen (z. B. per Kurzbefehl)
 async function fbSaveDenk(x) {
-  if (!fbDb) return;
+  if (!fbDb) { if (fbConfig) fbDenkQueue.push(x); return; }
   try { await window._fbSetDoc(window._fbDoc(window._fbDb, 'hausboard_denkarium', x.id), x); } catch(e){}
 }
 async function fbDeleteDenk(id) {
