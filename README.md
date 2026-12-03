@@ -78,6 +78,7 @@ Tap **⚙ Anpassen** (at the bottom of the page, or in the friendly note at the 
 - **Tick the categories that fit your life** and untick the rest. Unticked ones are hidden. Your own tasks in them are kept; untouched example tasks are removed.
 - **Rename categories or change their icon**, or **add your own** (for example "Pets" or "Studies").
 - **Enter your own names**, or choose **"Nur ich"** (just me). Then everything about assignment, filters and "who owns this device" disappears.
+- **Braindump per person** ("Jede Person für sich"): each device only shows the thoughts of the person it belongs to. This is a view, not protection: with sync, all thoughts are stored in the same database.
 
 Nothing is forced. You can ignore the note, close it with ✕, or leave everything as it is. With sync switched on, names and categories are shared between your devices.
 
@@ -118,4 +119,4 @@ Copyright (C) 2026 TheCocoashop
 
 [GNU General Public License v3.0](LICENSE) or later. You may use, modify and share Headroom. If you distribute a modified version, you must make its source code available under the same license. No warranty.
 
-Version: v1.11.0
+Version: v1.12.0

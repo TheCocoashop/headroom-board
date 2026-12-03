@@ -1180,6 +1180,12 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
       <input id="setP1" maxlength="14" placeholder="Person 1">
       <label>Name der 2. Person</label>
       <input id="setP2" maxlength="14" placeholder="Person 2">
+      <label>Denkarium</label>
+      <div class="person-row">
+        <div class="person-opt" id="setDenkShared" onclick="setDenkSel(false)">Gemeinsam</div>
+        <div class="person-opt" id="setDenkPrivate" onclick="setDenkSel(true)">Jede Person für sich</div>
+      </div>
+      <p class="set-help" style="margin-top:-4px">„Für sich“: Jedes Gerät zeigt nur die Gedanken der Person, der es gehört (Auswahl ganz unten auf der Seite). Das ist eine Ansicht, kein Schutz: Mit Sync liegen alle Gedanken in derselben Datenbank.</p>
     </div>
     <label>Kategorien</label>
     <p class="set-help">Hake an, was zu deinem Alltag passt. Namen und Symbole kannst du ändern. Abgewählte Kategorien werden ausgeblendet; eigene Aufgaben darin bleiben erhalten, unveränderte Beispielaufgaben werden entfernt.</p>
@@ -1212,7 +1218,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.11.0';
+const VERSION = 'v1.12.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1274,7 +1280,7 @@ let editRoutinePerson = 'both';
 // ── EINSTELLUNGEN (Namen, Kategorien) ──
 let settings = null;
 function defaultSettings() {
-  return { two: true, p1: 'Person 1', p2: 'Person 2', cats: CAT_LIBRARY.map(c => ({...c, on: true})), configured: false, hintDone: false };
+  return { two: true, p1: 'Person 1', p2: 'Person 2', cats: CAT_LIBRARY.map(c => ({...c, on: true})), denkPrivate: false, configured: false, hintDone: false };
 }
 function normSettings(s) {
   const d = defaultSettings();
@@ -1317,10 +1323,11 @@ function persistSettings() {
 function dismissHint() { settings.hintDone = true; persistSettings(); applySettings(); }
 let setDraft = null;
 function openSettings() {
-  setDraft = { two: settings.two, cats: settings.cats.map(c => ({...c})) };
+  setDraft = { two: settings.two, denkPrivate: !!settings.denkPrivate, cats: settings.cats.map(c => ({...c})) };
   document.getElementById('setP1').value = settings.p1 === 'Person 1' ? '' : settings.p1;
   document.getElementById('setP2').value = settings.p2 === 'Person 2' ? '' : settings.p2;
   setModeSel(settings.two);
+  setDenkSel(setDraft.denkPrivate);
   renderSetCats();
   document.getElementById('setModal').classList.add('open');
 }
@@ -1329,6 +1336,11 @@ function setModeSel(two) {
   document.getElementById('setOptTwo').className = 'person-opt' + (two ? ' sel-both' : '');
   document.getElementById('setOptOne').className = 'person-opt' + (!two ? ' sel-both' : '');
   document.getElementById('setNames').style.display = two ? '' : 'none';
+}
+function setDenkSel(priv) {
+  setDraft.denkPrivate = priv;
+  document.getElementById('setDenkShared').className = 'person-opt' + (!priv ? ' sel-both' : '');
+  document.getElementById('setDenkPrivate').className = 'person-opt' + (priv ? ' sel-both' : '');
 }
 function renderSetCats() {
   document.getElementById('setCats').innerHTML = setDraft.cats.map(c => `
@@ -1360,6 +1372,7 @@ function saveSettings() {
   items = items.filter(i => !gone.includes(i));
   gone.forEach(i => fbDelete(i.id));
   settings.two = setDraft.two;
+  settings.denkPrivate = !!setDraft.denkPrivate;
   settings.p1 = cleanTxt(document.getElementById('setP1').value).slice(0, 14) || 'Person 1';
   settings.p2 = cleanTxt(document.getElementById('setP2').value).slice(0, 14) || 'Person 2';
   settings.cats = cats;
@@ -1378,6 +1391,7 @@ function setMe(p) {
   ME = p;
   try { localStorage.setItem('hausboard_me', p); } catch(e){}
   renderMe();
+  if (typeof renderDenk === 'function') renderDenk();
 }
 function renderMe() {
   document.querySelectorAll('.me-row button').forEach(b => {
@@ -2521,8 +2535,17 @@ function denkAgeClass(x) {
   const d = denkAgeDays(x);
   return d >= DENK_OLD2_DAYS ? 'old2' : d >= DENK_OLD1_DAYS ? 'old1' : '';
 }
-function denkBy() { return personFilter === 'all' ? 'both' : personFilter; }
-function denkInbox() { return denk.filter(x => x.status === 'inbox').sort((a,b) => (a.created||0) - (b.created||0)); }
+function denkPersonal() { return !!(settings.two && settings.denkPrivate); }
+function denkBy() {
+  if (denkPersonal() && ME) return ME;
+  return personFilter === 'all' ? 'both' : personFilter;
+}
+// Im Modus „Jede Person für sich“ sieht ein Gerät nur die Gedanken seiner Person (plus alte, gemeinsame ohne Zuordnung)
+function denkVisible() {
+  if (!denkPersonal() || !ME) return denk;
+  return denk.filter(x => x.by === ME || !x.by || x.by === 'both');
+}
+function denkInbox() { return denkVisible().filter(x => x.status === 'inbox').sort((a,b) => (a.created||0) - (b.created||0)); }
 
 function denkAdd(text) {
   const t = (text || '').trim();
@@ -2618,7 +2641,7 @@ function denkExport(ids) {
   }
 }
 function denkExportAll() {
-  const ids = (denkView === 'parked' ? denk.filter(x => x.status === 'parked') : denkInbox()).map(x => x.id);
+  const ids = (denkView === 'parked' ? denkVisible().filter(x => x.status === 'parked') : denkInbox()).map(x => x.id);
   if (ids.length && confirm(`${ids.length} Gedanken nach Erinnerungen exportieren?`)) denkExport(ids);
 }
 function denkSettings() {
@@ -2694,8 +2717,8 @@ function renderDenk() {
   const wrap = document.getElementById('denkWrap');
   if (!wrap) return;
   const inbox = denkInbox();
-  const parked = denk.filter(x => x.status === 'parked').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
-  const exported = denk.filter(x => x.status === 'exported').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
+  const parked = denkVisible().filter(x => x.status === 'parked').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
+  const exported = denkVisible().filter(x => x.status === 'exported').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
   const oldCount = inbox.filter(x => denkAgeDays(x) >= DENK_OLD1_DAYS).length;
 
   // Zähler in Header & FAB
@@ -2730,7 +2753,7 @@ function renderDenk() {
   }
   wrap.innerHTML = `
     <div class="denk-strip" onclick="toggleDenkOpen()">
-      <span class="denk-strip-title">🧠 Denkarium</span>
+      <span class="denk-strip-title">🧠 Denkarium${denkPersonal() && ME ? ` · ${pName(ME)}` : ''}</span>${denkPersonal() && !ME ? `<span class="denk-strip-info"><span class="warn">Wem gehört dieses Gerät? Ganz unten auswählen.</span></span>` : ''}
       <span class="denk-strip-info">${info}</span>
       <span class="denk-strip-chev">${denkOpen ? '▲' : '▼'}</span>
     </div>${body}`;
