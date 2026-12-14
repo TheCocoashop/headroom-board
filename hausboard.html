@@ -864,11 +864,15 @@ body {
 }
 .denk-input-row input:focus { border-color: var(--accent2); }
 .denk-list { display: flex; flex-direction: column; gap: 4px; }
+.denk-row { position: relative; border-radius: 7px; overflow: hidden; }
 .denk-item {
-  display: flex; align-items: center; gap: 8px; background: var(--bg2);
+  position: relative; display: flex; align-items: center; gap: 8px; background: var(--bg2);
   border: 0.5px solid var(--border); border-left: 2px solid transparent;
-  border-radius: 7px; padding: 6px 8px;
+  border-radius: 7px; padding: 10px 10px; min-height: 48px; cursor: pointer;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform 0.2s ease, margin-right 0.2s ease; z-index: 1;
 }
+.denk-item.dragging { transition: none; }
 .denk-item.old1 { border-left-color: var(--amber); }
 .denk-item.old2 { border-left-color: var(--red); }
 .denk-item-body { flex: 1; min-width: 0; }
@@ -876,15 +880,20 @@ body {
 .denk-meta { font-size: 10px; color: var(--text3); margin-top: 1px; }
 .denk-item.old1 .denk-meta .age { color: var(--amber); }
 .denk-item.old2 .denk-meta .age { color: var(--red); }
-.denk-acts { display: flex; gap: 3px; flex-shrink: 0; }
+.denk-under { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: stretch; background: var(--bg3); border-radius: 7px; }
+.denk-swipe-ok { display: flex; align-items: center; padding-left: 14px; font-size: 13px; color: var(--green); visibility: hidden; }
+.denk-row.to-right .denk-under { background: var(--green-bg); }
+.denk-row.to-right .denk-swipe-ok { visibility: visible; }
+.denk-acts { display: flex; margin-left: auto; visibility: hidden; }
+.denk-row.to-left .denk-acts, .denk-row.open .denk-acts { visibility: visible; }
 .denk-act {
-  font: inherit; font-size: 13px; width: 30px; height: 30px; border-radius: 7px;
-  background: var(--bg3); border: 0.5px solid var(--border2); color: var(--text2);
-  cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+  font: inherit; font-size: 16px; width: 62px; border: 0; border-left: 0.5px solid var(--border2);
+  background: var(--bg3); color: var(--text2); cursor: pointer; padding: 2px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
 }
+.denk-act small { font-size: 9px; color: var(--text3); }
 .denk-act:active { background: var(--border2); }
-.denk-act.ok:active { background: var(--green-bg); }
-@media (max-width: 420px) { .denk-act { width: 27px; height: 27px; font-size: 12px; } }
+.denk-hint { font-size: 10px; color: var(--text3); padding: 6px 2px 0; }
 .denk-empty { font-size: 12px; color: var(--text3); padding: 6px 2px; }
 .denk-footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .denk-chip {
@@ -1218,7 +1227,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.12.2';
+const VERSION = 'v1.13.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1259,6 +1268,8 @@ let habits = [];
 let denk = [];            // Denkarium: {id, t, by, status:'inbox'|'parked'|'exported'|'done', created, changedAt}
 let denkView = 'inbox';   // 'inbox' | 'parked' | 'exported'
 let denkOpen = true;
+let denkOpenRow = null, denkDrag = null, denkSwiped = false; // Wischgesten
+try { denkSwiped = localStorage.getItem('hausboard_denk_swiped') === '1'; } catch(e){}
 let denkPromoteId = null;
 let denkSessionCaptured = [];
 let editHabitId = null;
@@ -2693,30 +2704,95 @@ function setDenkView(v) { denkView = denkView === v ? 'inbox' : v; renderDenk();
 
 function denkItemHtml(x) {
   const by = x.by && x.by !== 'both' ? ` · ${pName(x.by)}` : '';
-  let acts;
-  if (x.status === 'inbox') {
-    acts = `<button class="denk-act ok" title="Erledigt" onclick="denkDone('${x.id}')">✓</button>
-      <button class="denk-act" title="Zur Aufgabe machen" onclick="denkPromote('${x.id}')">📋</button>
-      <button class="denk-act" title="Parken" onclick="denkPark('${x.id}')">🅿</button>
-      <button class="denk-act" title="Nach Erinnerungen" onclick="denkExport(['${x.id}'])">🍎</button>`;
-  } else if (x.status === 'parked') {
-    acts = `<button class="denk-act" title="Zurück in die Inbox" onclick="denkUnpark('${x.id}')">↩</button>
-      <button class="denk-act" title="Zur Aufgabe machen" onclick="denkPromote('${x.id}')">📋</button>
-      <button class="denk-act" title="Nach Erinnerungen" onclick="denkExport(['${x.id}'])">🍎</button>
-      <button class="denk-act" title="Löschen" onclick="denkDelete('${x.id}')">×</button>`;
-  } else {
-    acts = `<button class="denk-act" title="Zurück in die Inbox" onclick="denkUnpark('${x.id}')">↩</button>
-      <button class="denk-act" title="Löschen" onclick="denkDelete('${x.id}')">×</button>`;
-  }
-  const cls = x.status === 'inbox' ? denkAgeClass(x) : '';
-  return `<div class="denk-item ${cls}">
-    <div class="denk-item-body">
-      <div class="denk-text">${esc(x.t)}</div>
-      <div class="denk-meta"><span class="age">${denkAgeLabel(x)}</span>${by}</div>
+  const act = (icon, label, call) => `<button class="denk-act" onclick="${call}">${icon}<small>${label}</small></button>`;
+  const task = act('📋', 'Aufgabe', `denkPromote('${x.id}')`);
+  const remind = act('🍎', 'Erinnern', `denkExport(['${x.id}'])`);
+  const del = act('×', 'Löschen', `denkDelete('${x.id}')`);
+  const inbox = x.status === 'inbox';
+  const acts = inbox ? task + act('🅿', 'Parken', `denkPark('${x.id}')`) + remind
+    : x.status === 'parked' ? task + remind + del : del;
+  const cls = inbox ? denkAgeClass(x) : '';
+  return `<div class="denk-row${denkOpenRow === x.id ? ' open' : ''}" data-id="${x.id}" data-status="${x.status}">
+    <div class="denk-under"><span class="denk-swipe-ok">${inbox ? '✓ Erledigt' : '↩ Zurück'}</span><div class="denk-acts">${acts}</div></div>
+    <div class="denk-item ${cls}" tabindex="0" role="button" aria-label="${esc(x.t)}: Aktionen anzeigen">
+      <div class="denk-item-body">
+        <div class="denk-text">${esc(x.t)}</div>
+        <div class="denk-meta"><span class="age">${denkAgeLabel(x)}</span>${by}</div>
+      </div>
     </div>
-    <div class="denk-acts">${acts}</div>
   </div>`;
 }
+
+// Wischen: nach rechts = erledigt (bzw. zurück), nach links = weitere Aktionen. Antippen öffnet sie auch.
+function denkTrayWidth(row) { return row.querySelector('.denk-acts').offsetWidth; }
+function denkShift(row, px) {
+  // nach rechts schieben, nach links schmaler werden: so bleibt der Gedanke beim Auswählen lesbar
+  const item = row.querySelector('.denk-item');
+  item.style.transform = px > 0 ? `translateX(${px}px)` : '';
+  item.style.marginRight = px < 0 ? `${-px}px` : '';
+  row.classList.toggle('to-right', px > 0);
+  row.classList.toggle('to-left', px < 0);
+}
+function denkOpenTray(row) {
+  denkCloseTrays(row);
+  denkOpenRow = row.dataset.id;
+  row.classList.add('open');
+  denkShift(row, -denkTrayWidth(row));
+}
+function denkCloseTrays(except) {
+  document.querySelectorAll('.denk-row.open').forEach(r => { if (r !== except) { r.classList.remove('open'); denkShift(r, 0); } });
+  if (!except) denkOpenRow = null;
+}
+function denkInitSwipe() {
+  const wrap = document.getElementById('denkWrap');
+  wrap.addEventListener('pointerdown', e => {
+    const item = e.target.closest('.denk-item');
+    if (!item || e.button > 0) return;
+    const row = item.parentElement;
+    denkDrag = { row, item, x: e.clientX, y: e.clientY, start: row.classList.contains('open') ? -denkTrayWidth(row) : 0, dx: 0, moving: false, id: e.pointerId };
+  });
+  wrap.addEventListener('pointermove', e => {
+    const d = denkDrag; if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moving) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { denkDrag = null; return; } // das ist Scrollen
+      if (Math.abs(dx) < 10) return;
+      d.moving = true;
+      d.item.classList.add('dragging');
+      try { d.item.setPointerCapture(e.pointerId); } catch(err){}
+    }
+    const tray = denkTrayWidth(d.row);
+    d.dx = Math.max(-tray - 30, Math.min(d.row.offsetWidth * 0.6, d.start + dx));
+    denkShift(d.row, d.dx);
+  });
+  const end = e => {
+    const d = denkDrag; if (!d || e.pointerId !== d.id) return;
+    denkDrag = null;
+    d.item.classList.remove('dragging');
+    if (!d.moving) {
+      if (e.type === 'pointerup') d.row.classList.contains('open') ? (denkCloseTrays(), denkShift(d.row, 0)) : denkOpenTray(d.row);
+      return;
+    }
+    if (!denkSwiped) { denkSwiped = true; try { localStorage.setItem('hausboard_denk_swiped', '1'); } catch(err){} }
+    if (e.type === 'pointerup' && d.start === 0 && d.dx > Math.min(110, d.row.offsetWidth * 0.3)) {
+      const id = d.row.dataset.id;
+      denkOpenRow = null;
+      d.row.dataset.status === 'inbox' ? denkDone(id) : denkUnpark(id);
+    } else if (d.dx < -denkTrayWidth(d.row) * 0.4) denkOpenTray(d.row);
+    else { d.row.classList.remove('open'); if (denkOpenRow === d.row.dataset.id) denkOpenRow = null; denkShift(d.row, 0); }
+  };
+  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointercancel', end);
+  wrap.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('denk-item')) {
+      e.preventDefault();
+      const row = e.target.parentElement;
+      if (row.classList.contains('open')) { denkCloseTrays(); denkShift(row, 0); }
+      else { denkOpenTray(row); row.querySelector('.denk-act').focus(); }
+    }
+  });
+}
+denkInitSwipe();
 
 function renderDenk() {
   const wrap = document.getElementById('denkWrap');
@@ -2747,6 +2823,7 @@ function renderDenk() {
         <input type="text" id="denkInlineInput" placeholder="Gedanke festhalten…" autocomplete="off" enterkeyhint="send" onkeydown="if(event.key==='Enter'){event.preventDefault();denkInlineAdd();}">
       </div>` : `<div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin:10px 2px 6px;">${denkView === 'parked' ? '🅿 Geparkt' : '🍎 Exportiert'}</div>`}
       <div class="denk-list">${list.length ? list.map(denkItemHtml).join('') : `<div class="denk-empty">${empty}</div>`}</div>
+      ${list.length && !denkSwiped ? `<div class="denk-hint">Wischen: → ${denkView === 'inbox' ? 'erledigt' : 'zurück'} · ← mehr</div>` : ''}
       <div class="denk-footer">
         ${denkView === 'inbox' && oldCount ? `<button class="denk-chip" onclick="denkParkOld()">🅿 ${oldCount} alte parken</button>` : ''}
         ${(denkView === 'inbox' && inbox.length) || (denkView === 'parked' && parked.length) ? `<button class="denk-chip" onclick="denkExportAll()">🍎 Alle nach Erinnerungen</button>` : ''}
@@ -2762,6 +2839,8 @@ function renderDenk() {
       <span class="denk-strip-info">${info}</span>
       <span class="denk-strip-chev">${denkOpen ? '▲' : '▼'}</span>
     </div>${body}`;
+  const open = wrap.querySelector('.denk-row.open');
+  if (open) { const i = open.querySelector('.denk-item'); i.classList.add('dragging'); denkShift(open, -denkTrayWidth(open)); i.offsetWidth; i.classList.remove('dragging'); }
 }
 
 // Toast
