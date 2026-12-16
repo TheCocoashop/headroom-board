@@ -957,6 +957,17 @@ body.single .two-only { display: none !important; }
 .modal .set-row input.set-emoji { width: 48px; flex: none; text-align: center; padding: 10px 4px; }
 .modal .set-row input.set-name { flex: 1; min-width: 0; }
 .set-add { background: transparent; border: 0.5px dashed var(--border2); border-radius: 8px; color: var(--text2); font-size: 13px; padding: 9px; width: 100%; cursor: pointer; font-family: var(--font); margin: 4px 0 16px; }
+.tut h3 { margin-bottom: 10px; }
+.tut p { font-size: 15px; line-height: 1.6; color: var(--text2); margin-bottom: 14px; }
+.tut .tut-klein { font-size: 12px; color: var(--text3); }
+.tut input { width: 100%; font-size: 17px; margin-bottom: 12px; padding: 14px; }
+.tut-main, .tut-skip { display: block; width: 100%; font: inherit; border-radius: 99px; cursor: pointer; }
+.tut-main { font-size: 16px; padding: 13px; border: 0; background: var(--amber); color: #141210; font-weight: 500; }
+.tut-skip { font-size: 13px; padding: 12px; border: 0; background: transparent; color: var(--text3); }
+.tut-step { display: none; }
+.tut-step.on { display: block; }
+#hintBanner { flex-wrap: wrap; row-gap: 8px; }
+#hintBanner > span:first-child { flex: 1 1 220px; }
 /* ── Sichere Bereiche (Notch, Home-Balken) ── */
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .header { padding-top: calc(12px + env(safe-area-inset-top)); }
@@ -985,8 +996,8 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 
 <!-- HINWEIS ANPASSEN -->
 <div class="hint-banner hidden" id="hintBanner">
-  <span>👋 Kategorien und Namen sind Beispiele. Du kannst sie auf dich zuschneiden, oder alles so lassen.</span>
-  <span class="hb-actions"><span class="hb-link" onclick="openSettings()">Anpassen</span><span class="hb-later" onclick="dismissHint()" title="Nicht jetzt">✕</span></span>
+  <span>👋 Neu hier? Die Aufgaben sind nur Beispiele, du kannst alles so lassen.</span>
+  <span class="hb-actions"><span class="hb-link" onclick="openTut()">30 Sekunden Einführung</span><span class="hb-link" onclick="openSettings()">Anpassen</span><span class="hb-later" onclick="dismissHint()" title="Nicht jetzt">✕</span></span>
 </div>
 
 <!-- SEARCH -->
@@ -1051,7 +1062,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 
 <!-- FOOTER -->
 <div class="app-footer" id="appFooter"></div>
-<div class="settings-row"><button onclick="openSettings()">⚙ Anpassen</button></div>
+<div class="settings-row"><button onclick="openTut()">Kurz erklärt</button>&nbsp;<button onclick="openSettings()">⚙ Anpassen</button></div>
 <div class="me-row two-only">Dieses Gerät gehört: <button data-me="person1" data-pn="person1" onclick="setMe('person1')">Person 1</button><button data-me="person2" data-pn="person2" onclick="setMe('person2')">Person 2</button></div>
 
 <!-- FAB -->
@@ -1174,6 +1185,31 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   </div>
 </div>
 
+<!-- KURZ-EINFÜHRUNG -->
+<div class="modal-overlay" id="tutModal">
+  <div class="modal tut">
+    <div class="tut-step" data-step="1">
+      <h3>Was schwirrt dir gerade im Kopf?</h3>
+      <p>Ein Wort reicht. Zum Beispiel „Turnbeutel“ oder „Zahnarzt anrufen“.</p>
+      <input id="tutInput" maxlength="200" placeholder="Einfach tippen …" enterkeyhint="done" autocomplete="off">
+      <button class="tut-main" onclick="tutSave()">Raus aus dem Kopf</button>
+      <button class="tut-skip" onclick="tutStep(3)">Gerade nichts</button>
+    </div>
+    <div class="tut-step" data-step="2">
+      <h3>Liegt. Du musst es nicht mehr behalten.</h3>
+      <p>Dein Gedanke steht oben im <b>🧠 Denkarium</b>. Sortieren, planen, entscheiden: alles nicht jetzt.</p>
+      <button class="tut-main" onclick="tutStep(3)">Weiter</button>
+    </div>
+    <div class="tut-step" data-step="3">
+      <h3>Das war schon alles.</h3>
+      <p>Nur aufschreiben ist völlig genug. Falls du irgendwann magst:</p>
+      <p>👉 Gedanke nach rechts wischen: erledigt<br>👈 nach links wischen: Aufgabe, parken, erinnern</p>
+      <p class="tut-klein">Lege dir Headroom auf den Home-Bildschirm (im iPhone: Teilen → „Zum Home-Bildschirm“), dann ist es mit einem Tipp offen.</p>
+      <button class="tut-main" onclick="closeModal('tutModal')">Fertig</button>
+    </div>
+  </div>
+</div>
+
 <!-- FIREBASE CONFIG MODAL -->
 <div class="modal-overlay" id="setModal">
   <div class="modal">
@@ -1234,7 +1270,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.15.0';
+const VERSION = 'v1.16.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1386,6 +1422,22 @@ function backupImport(input) {
   };
   reader.readAsText(file);
 }
+
+// ── KURZ-EINFÜHRUNG (auch per Link: ?start) ──
+function tutStep(n) {
+  document.querySelectorAll('.tut-step').forEach(e => e.classList.toggle('on', e.dataset.step === String(n)));
+}
+function openTut() {
+  document.getElementById('tutInput').value = '';
+  tutStep(1);
+  document.getElementById('tutModal').classList.add('open');
+}
+function tutSave() {
+  const feld = document.getElementById('tutInput');
+  if (!denkAdd(feld.value)) { feld.focus(); return; }
+  feld.blur(); renderDenk(); tutStep(2);
+}
+document.getElementById('tutInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tutSave(); } });
 
 function openSettings() {
   setDraft = { two: settings.two, denkPrivate: !!settings.denkPrivate, cats: settings.cats.map(c => ({...c})) };
@@ -2948,6 +3000,7 @@ document.addEventListener('keydown', e => {
 // Start-Parameter: ?denk öffnet das Popup, ?denk=Text legt Gedanken an (eine Zeile = ein Gedanke, z. B. aus Siri/Kurzbefehl)
 function handleDenkUrl() {
   const params = new URLSearchParams(location.search);
+  if (params.has('start')) { history.replaceState(null, '', location.pathname); openTut(); return; }
   if (!params.has('denk') && location.hash !== '#denk') return;
   const text = (params.get('denk') || '').trim();
   history.replaceState(null, '', location.pathname);
