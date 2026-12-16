@@ -968,6 +968,8 @@ body.single .two-only { display: none !important; }
 .tut-step.on { display: block; }
 #hintBanner { flex-wrap: wrap; row-gap: 8px; }
 #hintBanner > span:first-child { flex: 1 1 220px; }
+.wl-send { font: inherit; font-size: 11px; padding: 3px 10px; border-radius: 99px; background: transparent; color: var(--amber); border: 0.5px solid var(--border2); cursor: pointer; }
+.wl-note { font-size: 11px; color: var(--text3); line-height: 1.5; margin: 6px 0; }
 /* ── Einfache Ansicht: nur das Denkarium ── */
 .simple-all, .tut-simple { display: none; }
 body.simple > :not(.header):not(.denk-wrap):not(.simple-all):not(.toast):not(.modal-overlay):not(script) { display: none !important; }
@@ -1075,6 +1077,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <input type="text" id="wishlistInput" placeholder="Idee oder Verbesserungsvorschlag…" onkeydown="if(event.key==='Enter')addWishlistItem()">
     <button class="wishlist-add-btn" onclick="addWishlistItem()">+ Hinzufügen</button>
   </div>
+  <p class="wl-note">Deine Ideen bleiben bei dir. Erst wenn du eine abschickst, geht sie an den Entwickler, ohne deinen Namen. Bitte nichts Privates hineinschreiben.</p>
   <div class="wishlist-list" id="wishlistList"></div>
 </div>
 
@@ -1290,7 +1293,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.18.0';
+const VERSION = 'v1.19.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -2632,12 +2635,36 @@ function renderWishlist() {
     <div class="wishlist-item">
       <div class="wl-check ${w.done?'done':''}" onclick="toggleWishlistItem('${w.id}')"></div>
       <div class="wl-body">
-        <div class="wl-text ${w.done?'done':''}">${w.text}</div>
-        <div class="wl-meta">${w.person==='person1'||w.person==='person2'?'👤 '+pName(w.person):'👥 Beide'} · ${formatDate(w.created)}</div>
+        <div class="wl-text ${w.done?'done':''}">${esc(w.text)}</div>
+        <div class="wl-meta">${w.person==='person1'||w.person==='person2'?'👤 '+pName(w.person):'👥 Beide'} · ${formatDate(w.created)} · ${w.sent ? '✓ abgeschickt' : `<button class="wl-send" onclick="sendIdea('${w.id}')">An die Entwicklung schicken</button>`}</div>
       </div>
       <span class="wl-del" onclick="deleteWishlistItem('${w.id}')">×</span>
     </div>
   `).join('');
+}
+
+// Idee an die Entwicklung: nur auf Knopfdruck, nur der Text und die Versionsnummer.
+const IDEEN_URL = 'https://ideen.hoorah.de/idee';
+const ideenUnterwegs = new Set();
+async function sendIdea(id) {
+  const w = wishlist.find(x => x.id === id);
+  if (!w || w.sent || ideenUnterwegs.has(id)) return;
+  if (!confirm(`Diese Idee an den Entwickler schicken?\n\n„${w.text}“`)) return;
+  ideenUnterwegs.add(id);
+  try {
+    const r = await fetch(IDEEN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                       body: JSON.stringify({ text: w.text, version: VERSION }) });
+    if (!r.ok) throw new Error(r.status);
+    const jetzt = wishlist.find(x => x.id === id) || w;
+    jetzt.sent = Date.now();
+    saveLocal();
+    if (fbDb) { window._fbSetDoc(window._fbDoc(window._fbDb, 'hausboard_wishlist', jetzt.id), jetzt).catch(()=>{}); }
+    renderWishlist();
+    showToast('Abgeschickt, danke!');
+  } catch (e) {
+    showToast('Hat nicht geklappt. Die Idee bleibt hier, probier es später.');
+  }
+  ideenUnterwegs.delete(id);
 }
 
 function addWishlistItem() {
