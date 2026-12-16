@@ -1227,7 +1227,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.13.0';
+const VERSION = 'v1.14.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1424,7 +1424,7 @@ function itemDatesHtml(i) {
   const by = w => whoLabel(w) ? ` von <b>${whoLabel(w)}</b>` : '';
   let h = `Eingetragen: <b>${i.created ? formatDateTime(i.created) : 'unbekannt'}</b>${by(i.createdBy)}`;
   if (i.modified && (!i.created || i.modified - i.created > 60000)) h += `<br>Zuletzt geändert: <b>${formatDateTime(i.modified)}</b>${by(i.modBy)}`;
-  if (i.status === 'done' && i.doneAt) h += `<br>Erledigt: <b>${formatDateTime(i.doneAt)}</b>`;
+  if (i.status === 'done' && i.doneAt) h += `<br>${i.autoArchiv ? 'Automatisch archiviert (ein Jahr unbearbeitet)' : 'Erledigt'}: <b>${formatDateTime(i.doneAt)}</b>`;
   return h;
 }
 
@@ -1740,8 +1740,24 @@ function renderStats() {
 
 const ARCHIV_NACH_MS = 48 * 60 * 60 * 1000;
 
+// Unbearbeitete Aufgaben (offen, seit einem Jahr nicht angefasst) wandern von selbst ins Archiv.
+// Sie sind dort mit 🗄 markiert und lassen sich mit einem Tipp auf den Haken wieder öffnen.
+const AUTO_ARCHIV_MS = 365 * 24 * 60 * 60 * 1000;
+function autoArchivieren() {
+  const grenze = Date.now() - AUTO_ARCHIV_MS;
+  let n = 0;
+  items.forEach(i => {
+    const zuletzt = i.modified || i.created || 0;
+    if (i.status !== 'open' || !zuletzt || zuletzt > grenze) return;
+    i.status = 'done'; i.doneAt = Date.now(); i.autoArchiv = true;
+    touch(i); fbSave(i); n++;
+  });
+  if (n) saveLocal();
+  return n;
+}
+
 function istFrischErledigt(i) {
-  if (i.status !== 'done') return false;
+  if (i.status !== 'done' || i.autoArchiv) return false;
   const since = i.doneAt || i.created || 0;
   return (Date.now() - since) < ARCHIV_NACH_MS;
 }
@@ -2114,6 +2130,7 @@ function renderArchiv() {
               <div class="item-body">
                 <div class="item-text done-text">${i.t}</div>
                 <div class="item-meta">
+                  ${i.autoArchiv ? '<span class="item-sub-prog" title="Ein Jahr unbearbeitet, automatisch archiviert. Haken antippen, um die Aufgabe wieder zu öffnen.">🗄 automatisch archiviert ·</span>' : ''}
                   <span class="item-effort ef${i.e}">${['','Klein','Mittel','Groß'][i.e]}</span>
                   ${i.created ? `<span class="item-sub-prog">· ${formatDate(i.created)}</span>` : ''}
                   ${personBadgeHtml(i.person||'both')}
@@ -2126,6 +2143,7 @@ function renderArchiv() {
 }
 
 function renderAll() {
+  autoArchivieren();
   renderStats();
   renderKanban();
   renderCalendar();
@@ -2144,7 +2162,7 @@ function cycleStatus(e, id) {
   const cycle = {open:'wip', wip:'done', done:'open'};
   item.status = cycle[item.status] || 'open';
   if (item.status === 'done') item.doneAt = Date.now();
-  else delete item.doneAt;
+  else { delete item.doneAt; delete item.autoArchiv; }
   touch(item);
   saveLocal(); fbSave(item); renderAll();
 }
@@ -2275,7 +2293,7 @@ function saveItem() {
       item.e = parseInt(document.getElementById('addEffort').value);
       item.status = addModalStatus;
       if (item.status === 'done' && !item.doneAt) item.doneAt = Date.now();
-      if (item.status !== 'done') delete item.doneAt;
+      if (item.status !== 'done') { delete item.doneAt; delete item.autoArchiv; }
       item.person = addModalPerson;
       item.urgent = addModalUrgent;
       item.subtasks = editSubtasks;
