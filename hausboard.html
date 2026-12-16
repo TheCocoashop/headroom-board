@@ -1200,6 +1200,13 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <p class="set-help">Hake an, was zu deinem Alltag passt. Namen und Symbole kannst du ändern. Abgewählte Kategorien werden ausgeblendet; eigene Aufgaben darin bleiben erhalten, unveränderte Beispielaufgaben werden entfernt.</p>
     <div id="setCats"></div>
     <button class="set-add" onclick="addCatRow()">+ Eigene Kategorie</button>
+    <label>Sicherung</label>
+    <p class="set-help">Ohne Sync liegen deine Daten nur in diesem Browser. Sie gehen verloren, wenn die Website-Daten gelöscht werden. Sichere sie ab und zu als Datei; mit einer Sicherung kannst du sie auch auf ein anderes Gerät übertragen.</p>
+    <div class="person-row">
+      <div class="person-opt" onclick="backupExport()">⬇ Sichern als Datei</div>
+      <div class="person-opt" onclick="document.getElementById('backupFile').click()">⬆ Aus Datei laden</div>
+    </div>
+    <input type="file" id="backupFile" accept=".json,application/json" style="display:none" onchange="backupImport(this)">
     <div class="modal-btns">
       <button class="modal-cancel" onclick="closeModal('setModal')">Abbrechen</button>
       <button class="modal-save" onclick="saveSettings()">Speichern</button>
@@ -1227,7 +1234,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.14.0';
+const VERSION = 'v1.15.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1333,6 +1340,53 @@ function persistSettings() {
 }
 function dismissHint() { settings.hintDone = true; persistSettings(); applySettings(); }
 let setDraft = null;
+// ── SICHERUNG ──
+function backupExport() {
+  const data = { app: 'headroom', version: VERSION, exported: new Date().toISOString(),
+                 data: { items, wishlist, routinen, habits, denk, settings } };
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'headroom-sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  showToast('Sicherung gespeichert');
+}
+function backupImport(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let d;
+    try {
+      const j = JSON.parse(reader.result);
+      d = j && j.app === 'headroom' ? j.data : null;
+      if (!d || !Array.isArray(d.items)) throw new Error('format');
+      ['wishlist', 'routinen', 'habits', 'denk'].forEach(k => { if (d[k] !== undefined && !Array.isArray(d[k])) throw new Error('format'); });
+    } catch (e) { alert('Diese Datei ist keine Headroom-Sicherung.'); return; }
+    const sync = !!window._fbDb;
+    const msg = `Sicherung laden? ${d.items.length} Aufgaben, ${(d.denk || []).length} Gedanken.\n\n` +
+      (sync ? 'Die Einträge aus der Datei werden auf diesem Gerät und im Sync übernommen und überschreiben gleiche Einträge. Anderes bleibt im Sync bestehen.'
+            : 'Die Daten auf diesem Gerät werden durch die Datei ersetzt.');
+    if (!confirm(msg)) return;
+    try { localStorage.setItem('hausboard_v2_vor_import', localStorage.getItem('hausboard_v2') || ''); } catch (e) {}
+    items = d.items.map(i => ({ person: 'both', subtasks: [], urgent: false, ...i }));
+    wishlist = d.wishlist || []; routinen = d.routinen || []; habits = d.habits || []; denk = d.denk || [];
+    if (d.settings) settings = normSettings(d.settings);
+    saveLocal();
+    if (sync) {
+      const put = (c, list) => list.forEach(x => window._fbSetDoc(window._fbDoc(window._fbDb, c, x.id), x).catch(() => {}));
+      put('hausboard', items); put('hausboard_wishlist', wishlist); put('hausboard_routinen', routinen);
+      put('hausboard_gewohnheiten', habits); put('hausboard_denkarium', denk);
+      window._fbSetDoc(window._fbDoc(window._fbDb, 'hausboard_einstellungen', 'main'), settings).catch(() => {});
+    }
+    applySettings(); renderAll(); closeModal('setModal');
+    showToast('Sicherung geladen');
+  };
+  reader.readAsText(file);
+}
+
 function openSettings() {
   setDraft = { two: settings.two, denkPrivate: !!settings.denkPrivate, cats: settings.cats.map(c => ({...c})) };
   document.getElementById('setP1').value = settings.p1 === 'Person 1' ? '' : settings.p1;
