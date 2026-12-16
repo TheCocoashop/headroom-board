@@ -968,6 +968,24 @@ body.single .two-only { display: none !important; }
 .tut-step.on { display: block; }
 #hintBanner { flex-wrap: wrap; row-gap: 8px; }
 #hintBanner > span:first-child { flex: 1 1 220px; }
+/* ── Einfache Ansicht: nur das Denkarium ── */
+.simple-all, .tut-simple { display: none; }
+body.simple > :not(.header):not(.denk-wrap):not(.simple-all):not(.toast):not(.modal-overlay):not(script) { display: none !important; }
+body.simple .header > :not(.header-left) { display: none !important; }
+body.simple .sync-dot { display: none; }
+body.simple .denk-wrap { border: 0; background: none; box-shadow: none; }
+.denk-wrap .simple-q, .denk-wrap .simple-empty { padding-left: 2px; }
+body.simple .simple-all { display: block; margin: 28px auto 40px; font: inherit; font-size: 13px; padding: 10px 18px; border-radius: 99px; background: transparent; color: var(--text2); border: 0.5px solid var(--border2); cursor: pointer; }
+body.simple .tut-full { display: none; }
+body.simple .tut-simple { display: block; }
+.simple-q { font-size: 20px; font-weight: 500; margin: 8px 2px 12px; }
+.simple-input { display: block; width: 100%; font: inherit; font-size: 18px; padding: 16px; border-radius: 14px; border: 0.5px solid var(--border2); background: var(--bg2); color: var(--text); margin-bottom: 10px; }
+.simple-add { display: block; width: 100%; font: inherit; font-size: 17px; font-weight: 500; padding: 14px; border: 0; border-radius: 99px; background: var(--amber); color: #141210; cursor: pointer; margin-bottom: 18px; }
+.simple-row { display: flex; align-items: center; padding: 6px 0; border-bottom: 0.5px solid var(--border2); font-size: 17px; line-height: 1.4; }
+.simple-row span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.simple-ok { flex: none; width: 44px; height: 44px; margin-right: 6px; border: 0; background: transparent; cursor: pointer; }
+.simple-ok::before { content: ''; display: block; width: 24px; height: 24px; margin: auto; border-radius: 50%; border: 2px solid var(--text3); }
+.simple-empty { font-size: 14px; color: var(--text3); padding: 6px 2px; }
 /* ── Sichere Bereiche (Notch, Home-Balken) ── */
 body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .header { padding-top: calc(12px + env(safe-area-inset-top)); }
@@ -1061,8 +1079,9 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <!-- FOOTER -->
+<button class="simple-all" onclick="setSimple(false)">Alles zeigen</button>
 <div class="app-footer" id="appFooter"></div>
-<div class="settings-row"><button onclick="openTut()">Kurz erklärt</button>&nbsp;<button onclick="openSettings()">⚙ Anpassen</button></div>
+<div class="settings-row"><button onclick="setSimple(true)">Nur Denkarium</button>&nbsp;<button onclick="openTut()">Kurz erklärt</button>&nbsp;<button onclick="openSettings()">⚙ Anpassen</button></div>
 <div class="me-row two-only">Dieses Gerät gehört: <button data-me="person1" data-pn="person1" onclick="setMe('person1')">Person 1</button><button data-me="person2" data-pn="person2" onclick="setMe('person2')">Person 2</button></div>
 
 <!-- FAB -->
@@ -1203,7 +1222,8 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <div class="tut-step" data-step="3">
       <h3>Das war schon alles.</h3>
       <p>Nur aufschreiben ist völlig genug. Falls du irgendwann magst:</p>
-      <p>👉 Gedanke nach rechts wischen: erledigt<br>👈 nach links wischen: Aufgabe, parken, erinnern</p>
+      <p class="tut-full">👉 Gedanke nach rechts wischen: erledigt<br>👈 nach links wischen: Aufgabe, parken, erinnern</p>
+      <p class="tut-simple">Erledigt? Tipp auf den Kreis neben dem Gedanken.</p>
       <p class="tut-klein">Lege dir Headroom auf den Home-Bildschirm (im iPhone: Teilen → „Zum Home-Bildschirm“), dann ist es mit einem Tipp offen.</p>
       <button class="tut-main" onclick="closeModal('tutModal')">Fertig</button>
     </div>
@@ -1270,7 +1290,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.16.0';
+const VERSION = 'v1.17.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -2918,10 +2938,34 @@ function denkInitSwipe() {
 }
 denkInitSwipe();
 
+function renderDenkSimple(wrap, inbox) {
+  const alt = document.getElementById('denkInlineInput');
+  const entwurf = alt ? alt.value : '', fokus = alt && alt === document.activeElement;
+  wrap.innerHTML = `
+    <div class="simple-q">Was schwirrt dir im Kopf?</div>
+    <input type="text" class="simple-input" id="denkInlineInput" placeholder="Hier tippen …" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();denkInlineAdd();}">
+    <button class="simple-add" onclick="denkInlineAdd()">Ablegen</button>
+    ${inbox.length ? inbox.map(x => `<div class="simple-row"><button class="simple-ok" onclick="denkDone('${x.id}')" aria-label="Erledigt"></button><span>${esc(x.t)}</span></div>`).join('')
+      : '<div class="simple-empty">Noch nichts abgelegt. Ein Wort reicht.</div>'}`;
+  const neu = document.getElementById('denkInlineInput');
+  neu.value = entwurf; if (fokus) neu.focus();
+}
+
+// ── Einfache Ansicht (nur Denkarium), pro Gerät gemerkt ──
+let simple = false;
+try { simple = localStorage.getItem('headroom_simple') === '1'; } catch (e) {}
+function setSimple(an) {
+  simple = an;
+  try { localStorage.setItem('headroom_simple', an ? '1' : ''); } catch (e) {}
+  document.body.classList.toggle('simple', an);
+  renderDenk(); window.scrollTo(0, 0);
+}
+
 function renderDenk() {
   const wrap = document.getElementById('denkWrap');
   if (!wrap) return;
   const inbox = denkInbox();
+  if (simple) { renderDenkSimple(wrap, inbox); return; }
   const parked = denkVisible().filter(x => x.status === 'parked').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
   const exported = denkVisible().filter(x => x.status === 'exported').sort((a,b) => (b.changedAt||0) - (a.changedAt||0));
   const oldCount = inbox.filter(x => denkAgeDays(x) >= DENK_OLD1_DAYS).length;
@@ -3000,7 +3044,7 @@ document.addEventListener('keydown', e => {
 // Start-Parameter: ?denk öffnet das Popup, ?denk=Text legt Gedanken an (eine Zeile = ein Gedanke, z. B. aus Siri/Kurzbefehl)
 function handleDenkUrl() {
   const params = new URLSearchParams(location.search);
-  if (params.has('start')) { history.replaceState(null, '', location.pathname); openTut(); return; }
+  if (params.has('start')) { history.replaceState(null, '', location.pathname); if (erstbesuch) setSimple(true); openTut(); return; }
   if (!params.has('denk') && location.hash !== '#denk') return;
   const text = (params.get('denk') || '').trim();
   history.replaceState(null, '', location.pathname);
@@ -3014,6 +3058,10 @@ function handleDenkUrl() {
 }
 
 // ── INIT ──
+// Vor loadLocal merken: wer noch nie hier war, bekommt über ?start die einfache Ansicht.
+let erstbesuch = false;
+try { erstbesuch = !localStorage.getItem('hausboard_v2'); } catch (e) {}
+document.body.classList.toggle('simple', simple);
 loadLocal();
 denkPurge();
 renderAll();
