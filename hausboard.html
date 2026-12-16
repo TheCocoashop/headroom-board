@@ -1237,8 +1237,8 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
     <p class="set-help">Alles hier ist freiwillig und jederzeit änderbar. Deine Aufgaben bleiben erhalten.</p>
     <label>Wer nutzt das Board?</label>
     <div class="person-row">
-      <div class="person-opt" id="setOptTwo" onclick="setModeSel(true)">Mehrere Personen</div>
       <div class="person-opt" id="setOptOne" onclick="setModeSel(false)">Nur ich</div>
+      <div class="person-opt" id="setOptTwo" onclick="setModeSel(true)">Mehrere Personen</div>
     </div>
     <div id="setNames">
       <label>Name der 1. Person</label>
@@ -1290,7 +1290,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 </div>
 
 <script>
-const VERSION = 'v1.17.0';
+const VERSION = 'v1.18.0';
 
 // ── DATA ──
 const CAT_LIBRARY = [
@@ -1354,7 +1354,7 @@ let editRoutinePerson = 'both';
 // ── EINSTELLUNGEN (Namen, Kategorien) ──
 let settings = null;
 function defaultSettings() {
-  return { two: true, p1: 'Person 1', p2: 'Person 2', cats: CAT_LIBRARY.map(c => ({...c, on: true})), denkPrivate: false, configured: false, hintDone: false };
+  return { two: false, p1: 'Person 1', p2: 'Person 2', cats: CAT_LIBRARY.map(c => ({...c, on: true})), denkPrivate: false, configured: false, hintDone: false };
 }
 function normSettings(s) {
   const d = defaultSettings();
@@ -1429,7 +1429,7 @@ function backupImport(input) {
     try { localStorage.setItem('hausboard_v2_vor_import', localStorage.getItem('hausboard_v2') || ''); } catch (e) {}
     items = d.items.map(i => ({ person: 'both', subtasks: [], urgent: false, ...i }));
     wishlist = d.wishlist || []; routinen = d.routinen || []; habits = d.habits || []; denk = d.denk || [];
-    if (d.settings) settings = normSettings(d.settings);
+    if (d.settings) settings = normSettings(d.settings || { two: true });
     saveLocal();
     if (sync) {
       const put = (c, list) => list.forEach(x => window._fbSetDoc(window._fbDoc(window._fbDb, c, x.id), x).catch(() => {}));
